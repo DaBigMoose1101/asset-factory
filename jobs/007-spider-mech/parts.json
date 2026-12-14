@@ -1,0 +1,152 @@
+{
+ "chassis_frame": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "5d868327f5",
+  "attempts": 1
+ },
+ "carapace": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "66c70a6c8b",
+  "attempts": 1
+ },
+ "sensor_face": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "38bc1ec8aa",
+  "attempts": 1
+ },
+ "sensor_eye": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "e4352ec55e",
+  "attempts": 1
+ },
+ "rear_deck": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "b2e75a0036",
+  "attempts": 1
+ },
+ "front_blade_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "6830738130",
+  "attempts": 1
+ },
+ "turret_ring": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "04920edcb7",
+  "attempts": 1
+ },
+ "receiver": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "f32230d8d2",
+  "attempts": 1
+ },
+ "ammo_box": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "4972873d47",
+  "attempts": 1
+ },
+ "gun_barrel": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "61735af096",
+  "attempts": 1
+ },
+ "coax_gun": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "9107da00c9",
+  "attempts": 1
+ },
+ "gun_sight": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "6ac4e2b668",
+  "attempts": 2
+ },
+ "hip_joint_front_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "e47cebb965",
+  "attempts": 1
+ },
+ "upper_leg_front_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "26577f2289",
+  "attempts": 1
+ },
+ "knee_joint_front_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "e59bc81a49",
+  "attempts": 1
+ },
+ "lower_leg_front_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "46c7c7bb0e",
+  "attempts": 1
+ },
+ "foot_front_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "fa39730d97",
+  "attempts": 1
+ },
+ "hip_joint_rear_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "d5b0036073",
+  "attempts": 1
+ },
+ "upper_leg_rear_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "ee69ccbff5",
+  "attempts": 1
+ },
+ "knee_joint_rear_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "65e203ceda",
+  "attempts": 1
+ },
+ "lower_leg_rear_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "fa670eea85",
+  "attempts": 1
+ },
+ "foot_rear_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "8162d95cf0",
+  "attempts": 1
+ },
+ "cockpit": {
+  "owner": "auto",
+  "status": "pass",
+  "hash": "59d807a441",
+  "attempts": 0
+ },
+ "power_unit": {
+  "owner": "auto",
+  "status": "pass",
+  "hash": "f1238a7ab4",
+  "attempts": 0
+ },
+ "ammo_store": {
+  "owner": "auto",
+  "status": "pass",
+  "hash": "e22615e3a4",
+  "attempts": 0
+ }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "lt_scout",
+  "category": "ground_vehicle",
+  "style": "grounded near-future military, chunky angular armour plates, readable silhouette",
+  "desc": "Light scout tank, faction 1: low angular hull on two track runs, small flat turret set back of centre, long thin gun overhanging the nose by about 1.8 m.",
+  "units": "m",
+  "forward": "-Y",
+  "ground": true,
+  "budget": {"tris_lod0": 10000},
+  "materials": {
+    "armor_olive": {"color": [0.18, 0.22, 0.10], "metallic": 0.4, "roughness": 0.6},
+    "track_steel": {"color": [0.10, 0.10, 0.10], "metallic": 0.8, "roughness": 0.5},
+    "gun_steel": {"color": [0.15, 0.16, 0.14], "metallic": 0.7, "roughness": 0.4},
+    "hitbox": {"color": [1.0, 0.0, 1.0], "metallic": 0.0, "roughness": 1.0}
+  },
+  "groups": {
+    "hull": {"pivot": [0, 0, 0]},
+    "turret": {"pivot": [0, 0.4, 1.55], "parent": "hull"},
+    "gun": {"pivot": [0, -0.75, 1.8], "parent": "turret"}
+  },
+  "parts": [
+    {"id": "hull_lower", "group": "hull", "owner": "qwen", "material": "armor_olive",
+     "size": [2.0, 5.6, 0.75], "location": [0, 0, 0.775], "max_tris": 500,
+     "desc": "Lower hull tub between the tracks, a side-profile extrusion across the full width.",
+     "features": ["front lower plate: the bottom edge is 0.6 m behind the top front edge (about 40 degrees)", "rear plate: the bottom edge is 0.2 m in front of the top rear edge", "flat bottom and flat sides"]},
+    {"id": "hull_upper", "group": "hull", "owner": "qwen", "material": "armor_olive",
+     "size": [2.8, 5.8, 0.4], "location": [0, 0, 1.35], "max_tris": 900, "attach_to": "hull_lower",
+     "desc": "Low upper hull deck overhanging the tracks, with a long shallow glacis.",
+     "features": ["upper glacis: front 1.4 m of length slopes from full height down to 0.1 m at the nose", "sides chamfered: top edge inset 0.15 m from each side", "raised engine grille block at the rear: 1.4 m wide, 1.2 m long, 0.06 m tall, set into the top"]},
+    {"id": "track_left", "group": "hull", "owner": "qwen", "material": "track_steel",
+     "size": [0.6, 5.8, 0.95], "location": [1.15, 0, 0.475], "mirror_x": true, "max_tris": 1500,
+     "attach_to": "hull_lower",
+     "desc": "One track run seen from the side: stadium-shaped belt (drive sprocket front, idler rear) with five road wheels showing on the outer face.",
+     "features": ["stadium side profile: straight top and bottom runs, semicircular ends of radius 0.475 m", "five road wheel discs on the outer (+X) face, radius 0.3 m, protruding 0.05 m, evenly spaced along Y", "track guards are not part of this"]},
+    {"id": "turret", "group": "turret", "owner": "qwen", "material": "armor_olive",
+     "size": [1.7, 2.2, 0.5], "location": [0, 0.4, 1.8], "max_tris": 1000, "attach_to": "hull_upper",
+     "desc": "Small flat faceted turret, wider at the base than the roof, pointed wedge front.",
+     "features": ["sides angled inward: roof is 0.75 of the base width", "front wedge: the front 0.6 m narrows in plan to 0.5 of the width at the nose", "small rear bustle: rear 0.4 m of length is 0.8 of the width"]},
+    {"id": "gun_mantlet", "group": "gun", "owner": "qwen", "material": "gun_steel",
+     "size": [0.5, 0.3, 0.35], "location": [0, -0.8, 1.8], "max_tris": 300, "attach_to": "turret",
+     "desc": "Compact gun mantlet block with bevelled front edges and a round barrel socket."},
+    {"id": "gun_barrel", "group": "gun", "owner": "qwen", "material": "gun_steel",
+     "size": [0.18, 3.8, 0.18], "location": [0, -2.8, 1.8], "max_tris": 800, "attach_to": "gun_mantlet",
+     "desc": "Long thin gun barrel along Y, muzzle toward -Y.",
+     "features": ["main tube radius 0.06 m with a hollow bore of radius 0.03 m", "fume extractor bulge one third along from the +Y end: radius 0.08 m, 0.4 m long", "boxy muzzle brake at the -Y end: 0.18 x 0.25 x 0.18 m"]},
+    {"id": "commander_hatch", "group": "turret", "owner": "auto", "shape": "cylinder", "axis": "Z",
+     "segments": 16, "material": "armor_olive",
+     "size": [0.5, 0.5, 0.08], "location": [0.4, 0.9, 2.09], "attach_to": "turret"},
+    {"id": "engine", "group": "hull", "role": "component", "owner": "auto", "shape": "box",
+     "material": "hitbox", "size": [1.5, 1.2, 0.5], "location": [0, 1.7, 0.85]},
+    {"id": "ammo_rack", "group": "hull", "role": "component", "owner": "auto", "shape": "box",
+     "material": "hitbox", "size": [0.6, 1.0, 0.4], "location": [-0.5, 0.3, 0.85]},
+    {"id": "driver_seat", "group": "hull", "role": "component", "owner": "auto", "shape": "box",
+     "material": "hitbox", "size": [0.6, 0.8, 0.5], "location": [0.5, -1.5, 0.85]}
+  ],
+  "sockets": [
+    {"name": "muzzle", "group": "gun", "location": [0, -4.7, 1.8]},
+    {"name": "commander_view", "group": "turret", "location": [0.4, 0.9, 2.2]}
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "asset": "mbt_heavy",
+  "groups": {
+    "hull": {
+      "tris": 10077,
+      "dims_m": [
+        3.9,
+        7.9,
+        2.03
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "materials": [
+        "armor_sand",
+        "armor_sand_dark",
+        "gun_steel",
+        "track_steel"
+      ]
+    },
+    "turret": {
+      "tris": 2580,
+      "dims_m": [
+        3.35,
+        5.079,
+        1.7
+      ],
+      "pivot": [
+        0,
+        0.3,
+        1.75
+      ],
+      "materials": [
+        "armor_sand",
+        "gun_steel",
+        "armor_sand_dark"
+      ]
+    },
+    "gun": {
+      "tris": 812,
+      "dims_m": [
+        0.8,
+        5.65,
+        0.6
+      ],
+      "pivot": [
+        0,
+        -1.5,
+        2.1
+      ],
+      "materials": [
+        "gun_steel"
+      ]
+    }
+  },
+  "lod_tris": {
+    "LOD0": 13469,
+    "LOD1": 6734,
+    "LOD2": 3364
+  },
+  "collision_hulls": 3,
+  "sockets": [
+    "SOCKET_muzzle",
+    "SOCKET_commander_view",
+    "SOCKET_gunner_view",
+    "SOCKET_roof_mg_muzzle",
+    "SOCKET_exhaust"
+  ],
+  "components": [
+    "CMP_mbt_heavy_engine",
+    "CMP_mbt_heavy_fuel_tank_left",
+    "CMP_mbt_heavy_fuel_tank_left_2",
+    "CMP_mbt_heavy_driver_seat",
+    "CMP_mbt_heavy_ammo_rack",
+    "CMP_mbt_heavy_crew_gunner",
+    "CMP_mbt_heavy_crew_commander",
+    "CMP_mbt_heavy_crew_loader"
+  ],
+  "files": {
+    "fbx": {
+      "path": "SM_mbt_heavy.fbx",
+      "kb": 386.4
+    },
+    "components_fbx": {
+      "path": "CMP_mbt_heavy.fbx",
+      "kb": 30.6
+    },
+    "lod1_fbx": {
+      "path": "SM_mbt_heavy_LOD1.fbx",
+      "kb": 250.1
+    },
+    "lod2_fbx": {
+      "path": "SM_mbt_heavy_LOD2.fbx",
+      "kb": 151.9
+    },
+    "glb": {
+      "path": "mbt_heavy.glb",
+      "kb": 742.7
+    },
+    "blend": {
+      "path": "mbt_heavy.blend",
+      "kb": 410.4
+    }
+  }
+}

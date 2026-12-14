@@ -1,0 +1,158 @@
+{
+  "asset": "fighter_light",
+  "groups": {
+    "hull": {
+      "tris": 1324,
+      "dims_m": [
+        3.32,
+        13.25,
+        2.983
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "materials": [
+        "hull_light",
+        "hull_grey",
+        "canopy_glass",
+        "accent_red"
+      ]
+    },
+    "engine_l": {
+      "tris": 1088,
+      "dims_m": [
+        1.33,
+        4.35,
+        1.26
+      ],
+      "pivot": [
+        1.4,
+        4.55,
+        -0.1
+      ],
+      "materials": [
+        "hull_grey",
+        "engine_dark"
+      ]
+    },
+    "engine_r": {
+      "tris": 1088,
+      "dims_m": [
+        1.33,
+        4.35,
+        1.26
+      ],
+      "pivot": [
+        -1.4,
+        4.55,
+        -0.1
+      ],
+      "materials": [
+        "hull_grey",
+        "engine_dark"
+      ]
+    },
+    "wing_l": {
+      "tris": 579,
+      "dims_m": [
+        4.375,
+        4.403,
+        0.8
+      ],
+      "pivot": [
+        1.2,
+        0.8,
+        0.3
+      ],
+      "materials": [
+        "hull_light",
+        "hull_grey"
+      ]
+    },
+    "wing_r": {
+      "tris": 579,
+      "dims_m": [
+        4.375,
+        4.403,
+        0.8
+      ],
+      "pivot": [
+        -1.2,
+        0.8,
+        0.3
+      ],
+      "materials": [
+        "hull_light",
+        "hull_grey"
+      ]
+    },
+    "turret_chin": {
+      "tris": 492,
+      "dims_m": [
+        0.7,
+        1.75,
+        0.5
+      ],
+      "pivot": [
+        0,
+        -4.8,
+        -0.55
+      ],
+      "materials": [
+        "hull_grey",
+        "engine_dark"
+      ]
+    }
+  },
+  "lod_tris": {
+    "LOD0": 5150,
+    "LOD1": 2574,
+    "LOD2": 1282
+  },
+  "collision_hulls": 6,
+  "sockets": [
+    "SOCKET_exhaust_l",
+    "SOCKET_exhaust_r",
+    "SOCKET_hardpoint_l",
+    "SOCKET_hardpoint_r",
+    "SOCKET_cannon_muzzle_l",
+    "SOCKET_cannon_muzzle_r",
+    "SOCKET_chin_gun_muzzle",
+    "SOCKET_cockpit_cam"
+  ],
+  "components": [
+    "CMP_fighter_light_pilot",
+    "CMP_fighter_light_reactor",
+    "CMP_fighter_light_ammo_bay",
+    "CMP_fighter_light_engine_core_left",
+    "CMP_fighter_light_engine_core_left_4"
+  ],
+  "files": {
+    "fbx": {
+      "path": "SM_fighter_light.fbx",
+      "kb": 217.8
+    },
+    "components_fbx": {
+      "path": "CMP_fighter_light.fbx",
+      "kb": 23.8
+    },
+    "lod1_fbx": {
+      "path": "SM_fighter_light_LOD1.fbx",
+      "kb": 131.9
+    },
+    "lod2_fbx": {
+      "path": "SM_fighter_light_LOD2.fbx",
+      "kb": 84.0
+    },
+    "glb": {
+      "path": "fighter_light.glb",
+      "kb": 260.3
+    },
+    "blend": {
+      "path": "fighter_light.blend",
+      "kb": 222.9
+    }
+  }
+}

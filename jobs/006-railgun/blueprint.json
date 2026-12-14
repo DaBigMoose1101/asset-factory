@@ -1,0 +1,412 @@
+{
+ "asset": "railgun",
+ "category": "small_arms",
+ "style": "grounded near-future energy weapon, blocky machined housings, exposed copper rails, mid-high poly detail",
+ "desc": "Hand-held railgun about 1.37 m long, muzzle toward -Y: blocky rectangular receiver over a raked pistol grip with a detachable slug magazine ahead of the grip, twin exposed copper rails over a capacitor bank running forward to a square muzzle frame, a magnified scope on mount rings on the top rail, a skeleton stock with butt pad, and a detachable power cell on the left side.",
+ "units": "m",
+ "forward": "-Y",
+ "ground": false,
+ "budget": {
+  "tris_lod0": 8000
+ },
+ "materials": {
+  "body_grey": {
+   "color": [
+    0.22,
+    0.23,
+    0.25
+   ],
+   "metallic": 0.6,
+   "roughness": 0.45
+  },
+  "polymer_black": {
+   "color": [
+    0.05,
+    0.05,
+    0.055
+   ],
+   "metallic": 0.0,
+   "roughness": 0.55
+  },
+  "rail_copper": {
+   "color": [
+    0.72,
+    0.45,
+    0.2
+   ],
+   "metallic": 1.0,
+   "roughness": 0.35
+  },
+  "accent_cyan": {
+   "color": [
+    0.1,
+    0.7,
+    0.8
+   ],
+   "metallic": 0.2,
+   "roughness": 0.4
+  },
+  "lens_glass": {
+   "color": [
+    0.04,
+    0.06,
+    0.1
+   ],
+   "metallic": 0.9,
+   "roughness": 0.05
+  }
+ },
+ "groups": {
+  "receiver": {
+   "pivot": [
+    0,
+    0,
+    0
+   ]
+  },
+  "magazine": {
+   "pivot": [
+    0,
+    -0.14,
+    -0.03
+   ],
+   "parent": "receiver"
+  },
+  "power_cell": {
+   "pivot": [
+    0.045,
+    0.1,
+    0.06
+   ],
+   "parent": "receiver"
+  }
+ },
+ "parts": [
+  {
+   "id": "receiver_block",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "body_grey",
+   "size": [
+    0.09,
+    0.5,
+    0.16
+   ],
+   "location": [
+    0,
+    0,
+    0.05
+   ],
+   "max_tris": 1200,
+   "desc": "Blocky rectangular receiver: box with chamfered long edges, two panel seam grooves around it, a grid of heat vent slots on the right (-X) side, a magazine opening underneath, a thin indicator strip recess along the left (+X) side."
+  },
+  {
+   "id": "rail_assembly",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "rail_copper",
+   "size": [
+    0.08,
+    0.5,
+    0.1
+   ],
+   "location": [
+    0,
+    -0.5,
+    0.08
+   ],
+   "max_tris": 900,
+   "attach_to": "receiver_block",
+   "desc": "Twin exposed rails along Y: a top and a bottom rail bar with a square gap between them, held by four insulator plates on each side with lightening slots."
+  },
+  {
+   "id": "muzzle_block",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "body_grey",
+   "size": [
+    0.1,
+    0.06,
+    0.12
+   ],
+   "location": [
+    0,
+    -0.78,
+    0.08
+   ],
+   "max_tris": 300,
+   "attach_to": "rail_assembly",
+   "desc": "Muzzle frame on the rail ends: bevelled block with a square bore opening through it along Y and two small vent slots on its front (-Y) face."
+  },
+  {
+   "id": "capacitor_bank",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "body_grey",
+   "size": [
+    0.08,
+    0.44,
+    0.06
+   ],
+   "location": [
+    0,
+    -0.48,
+    0.0
+   ],
+   "max_tris": 500,
+   "attach_to": "rail_assembly",
+   "desc": "Capacitor bank under the rails: open-sided tray along Y holding a row of three capacitor cylinders along Y, end caps on the tray."
+  },
+  {
+   "id": "top_rail",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "body_grey",
+   "size": [
+    0.025,
+    0.4,
+    0.015
+   ],
+   "location": [
+    0,
+    0.0,
+    0.1375
+   ],
+   "max_tris": 600,
+   "attach_to": "receiver_block",
+   "desc": "Picatinny rail along Y: narrow base, wide dovetail top with bevelled sides, evenly spaced cross slots."
+  },
+  {
+   "id": "scope_mount",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "body_grey",
+   "size": [
+    0.04,
+    0.18,
+    0.04
+   ],
+   "location": [
+    0,
+    0.02,
+    0.165
+   ],
+   "max_tris": 400,
+   "attach_to": "top_rail",
+   "desc": "Scope mount: rail clamp base along Y with two ring saddles rising from it, each a short half-ring cradle open at the top."
+  },
+  {
+   "id": "scope",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "polymer_black",
+   "size": [
+    0.07,
+    0.32,
+    0.065
+   ],
+   "location": [
+    0,
+    0.02,
+    0.2175
+   ],
+   "max_tris": 900,
+   "attach_to": "scope_mount",
+   "desc": "Magnified rifle scope along Y, objective toward -Y: main tube, wider objective bell at the front with a recessed lens, eyepiece bell at the rear with a recessed lens, turret block in the middle with an elevation knob on top and side knobs on both sides."
+  },
+  {
+   "id": "stock",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "polymer_black",
+   "size": [
+    0.06,
+    0.28,
+    0.14
+   ],
+   "location": [
+    0,
+    0.39,
+    0.04
+   ],
+   "max_tris": 700,
+   "attach_to": "receiver_block",
+   "desc": "Skeleton stock: side-profile frame with a large cut-out window in the middle, a raised cheek riser on top, bevelled edges."
+  },
+  {
+   "id": "butt_pad",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "polymer_black",
+   "size": [
+    0.065,
+    0.025,
+    0.15
+   ],
+   "location": [
+    0,
+    0.5425,
+    0.04
+   ],
+   "max_tris": 250,
+   "attach_to": "stock",
+   "desc": "Rubber butt pad: rounded-rectangle plate with three horizontal grip ridges on its rear (+Y) face."
+  },
+  {
+   "id": "pistol_grip",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "polymer_black",
+   "size": [
+    0.032,
+    0.055,
+    0.13
+   ],
+   "location": [
+    0,
+    0.03,
+    -0.095
+   ],
+   "rotation": [
+    15,
+    0,
+    0
+   ],
+   "max_tris": 400,
+   "attach_to": "receiver_block",
+   "desc": "Pistol grip built upright along Z (the blueprint rakes it back): rounded grip with three finger grooves on its front (-Y) face, a palm swell at the back, a flat base cap."
+  },
+  {
+   "id": "trigger_guard",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "body_grey",
+   "size": [
+    0.02,
+    0.07,
+    0.04
+   ],
+   "location": [
+    0,
+    -0.035,
+    -0.05
+   ],
+   "max_tris": 300,
+   "attach_to": "receiver_block",
+   "desc": "Squared trigger guard loop under the receiver ahead of the grip, with a straight trigger blade inside."
+  },
+  {
+   "id": "magazine",
+   "group": "magazine",
+   "owner": "qwen",
+   "material": "body_grey",
+   "size": [
+    0.035,
+    0.09,
+    0.15
+   ],
+   "location": [
+    0,
+    -0.14,
+    -0.075
+   ],
+   "max_tris": 400,
+   "attach_to": "receiver_block",
+   "desc": "Detachable slug magazine: straight blocky box with chamfered vertical edges, a long window slot on the left (+X) side, two grip ribs on the front, a wider base plate."
+  },
+  {
+   "id": "mag_well",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "body_grey",
+   "size": [
+    0.045,
+    0.1,
+    0.025
+   ],
+   "location": [
+    0,
+    -0.14,
+    -0.0425
+   ],
+   "max_tris": 200,
+   "attach_to": "receiver_block",
+   "desc": "Flared magazine well collar: rectangular ring around the magazine, wider at the bottom, with a small release button on the left (+X) side."
+  },
+  {
+   "id": "power_cell",
+   "group": "power_cell",
+   "owner": "qwen",
+   "material": "accent_cyan",
+   "size": [
+    0.03,
+    0.16,
+    0.06
+   ],
+   "location": [
+    0.06,
+    0.1,
+    0.06
+   ],
+   "max_tris": 300,
+   "attach_to": "receiver_block",
+   "desc": "Detachable power cell clipped to the left (+X) side of the receiver: rounded box with a raised latch at the rear end and a glowing strip groove along its outer (+X) face."
+  }
+ ],
+ "sockets": [
+  {
+   "name": "muzzle",
+   "group": "receiver",
+   "location": [
+    0,
+    -0.81,
+    0.08
+   ]
+  },
+  {
+   "name": "grip_r",
+   "group": "receiver",
+   "location": [
+    0,
+    0.03,
+    -0.095
+   ]
+  },
+  {
+   "name": "grip_l",
+   "group": "receiver",
+   "location": [
+    0,
+    -0.45,
+    -0.03
+   ]
+  },
+  {
+   "name": "sight",
+   "group": "receiver",
+   "location": [
+    0,
+    0.22,
+    0.2175
+   ]
+  },
+  {
+   "name": "mag_attach",
+   "group": "magazine",
+   "location": [
+    0,
+    -0.14,
+    -0.03
+   ]
+  },
+  {
+   "name": "eject_port",
+   "group": "receiver",
+   "location": [
+    -0.045,
+    0.05,
+    0.08
+   ]
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "mode": "render",
+ "blender": "5.3.0",
+ "parts": [
+  {
+   "id": "muzzle_block",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 0.100 m, expected 0.100 +/- 0.010"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 0.060 m, expected 0.060 +/- 0.010"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 0.120 m, expected 0.120 +/- 0.010"
+    },
+    {
+     "name": "tri_budget",
+     "ok": true,
+     "detail": "108 tris, budget 300"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 0.0006 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 54,
+    "faces": 44,
+    "tris": 108,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 0.0006110506348676682
+   },
+   "seconds": 0.01
+  }
+ ],
+ "engine": "BLENDER_WORKBENCH",
+ "legend": {
+  "muzzle_block": "yellow"
+ }
+}

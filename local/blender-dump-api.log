@@ -1,0 +1,9 @@
+$ /home/porter/blender/blender -b --factory-startup --python-exit-code 1 --python /home/porter/assets/asset-factory/blender/runner.py -- dump-api --out /home/porter/assets/asset-factory/local/_doctor.json --config /home/porter/assets/asset-factory/local/config.json
+# 1.0s exit 0
+--- stdout
+API index: Blender 5.3.0, 7977 names
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
+
+--- stderr

@@ -1,0 +1,103 @@
+{
+  "asset": "lt_scout",
+  "groups": {
+    "hull": {
+      "tris": 9022,
+      "dims_m": [
+        2.92,
+        6.14,
+        1.75
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "materials": [
+        "armor_olive",
+        "armor_dark",
+        "gun_steel",
+        "track_steel"
+      ]
+    },
+    "turret": {
+      "tris": 1294,
+      "dims_m": [
+        1.88,
+        2.443,
+        1.7
+      ],
+      "pivot": [
+        0,
+        0.4,
+        1.55
+      ],
+      "materials": [
+        "armor_olive",
+        "gun_steel",
+        "armor_dark"
+      ]
+    },
+    "gun": {
+      "tris": 1028,
+      "dims_m": [
+        0.5,
+        4.05,
+        0.35
+      ],
+      "pivot": [
+        0,
+        -0.75,
+        1.8
+      ],
+      "materials": [
+        "gun_steel"
+      ]
+    }
+  },
+  "lod_tris": {
+    "LOD0": 11360,
+    "LOD1": 5678,
+    "LOD2": 2836
+  },
+  "collision_hulls": 3,
+  "sockets": [
+    "SOCKET_muzzle",
+    "SOCKET_commander_view",
+    "SOCKET_exhaust_left",
+    "SOCKET_exhaust_right"
+  ],
+  "components": [
+    "CMP_lt_scout_engine",
+    "CMP_lt_scout_ammo_rack",
+    "CMP_lt_scout_driver_seat",
+    "CMP_lt_scout_crew_commander",
+    "CMP_lt_scout_crew_gunner"
+  ],
+  "files": {
+    "fbx": {
+      "path": "SM_lt_scout.fbx",
+      "kb": 330.0
+    },
+    "components_fbx": {
+      "path": "CMP_lt_scout.fbx",
+      "kb": 23.7
+    },
+    "lod1_fbx": {
+      "path": "SM_lt_scout_LOD1.fbx",
+      "kb": 217.5
+    },
+    "lod2_fbx": {
+      "path": "SM_lt_scout_LOD2.fbx",
+      "kb": 126.7
+    },
+    "glb": {
+      "path": "lt_scout.glb",
+      "kb": 573.1
+    },
+    "blend": {
+      "path": "lt_scout.blend",
+      "kb": 366.6
+    }
+  }
+}

@@ -1,0 +1,206 @@
+{
+ "hull_lower": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "73709ce000",
+  "attempts": 1
+ },
+ "hull_upper": {
+  "owner": "claude-fallback",
+  "status": "pass",
+  "hash": "1adacd4e0c",
+  "attempts": 1
+ },
+ "engine_grille": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "0aef52b665",
+  "attempts": 1
+ },
+ "rear_exhaust": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "bd6aeaf1e2",
+  "attempts": 1
+ },
+ "tow_hook": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "ebcd295178",
+  "attempts": 1
+ },
+ "headlight_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "f12c7aed1e",
+  "attempts": 1
+ },
+ "driver_hatch": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "ce822a0fc0",
+  "attempts": 1
+ },
+ "side_skirt_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "726072492c",
+  "attempts": 1
+ },
+ "toolbox_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "c2b860a808",
+  "attempts": 1
+ },
+ "track_left": {
+  "owner": "claude-fallback",
+  "status": "pass",
+  "hash": "4cb0aa4765",
+  "attempts": 1
+ },
+ "road_wheel_left": {
+  "owner": "claude-fallback",
+  "status": "pass",
+  "hash": "889d6db0d0",
+  "attempts": 1
+ },
+ "drive_sprocket_left": {
+  "owner": "claude-fallback",
+  "status": "pass",
+  "hash": "12b8199a5f",
+  "attempts": 1
+ },
+ "idler_wheel_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "76dc02998b",
+  "attempts": 1
+ },
+ "turret_body": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "b7817de687",
+  "attempts": 1
+ },
+ "turret_cheek_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "15e622c165",
+  "attempts": 1
+ },
+ "turret_bustle": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "9981a614ea",
+  "attempts": 1
+ },
+ "commander_cupola": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "c1410cd9d6",
+  "attempts": 1
+ },
+ "commander_sight": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "7fbf491836",
+  "attempts": 1
+ },
+ "gunner_sight": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "f338c5cc94",
+  "attempts": 2
+ },
+ "loader_hatch": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "e48a7525d3",
+  "attempts": 1
+ },
+ "roof_mg": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "f314b1e15e",
+  "attempts": 1
+ },
+ "smoke_launcher_left": {
+  "owner": "claude-fallback",
+  "status": "pass",
+  "hash": "5f3107fbcb",
+  "attempts": 1
+ },
+ "stowage_box_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "b77584c4fd",
+  "attempts": 1
+ },
+ "sensor_mast": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "cc61445084",
+  "attempts": 1
+ },
+ "antenna": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "6d949d79be",
+  "attempts": 1
+ },
+ "gun_mantlet": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "1ea8ee510d",
+  "attempts": 1
+ },
+ "gun_barrel": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "b1bd29dd69",
+  "attempts": 1
+ },
+ "engine": {
+  "owner": "auto",
+  "status": "pass",
+  "hash": "9b172740dd",
+  "attempts": 0
+ },
+ "fuel_tank_left": {
+  "owner": "auto",
+  "status": "pass",
+  "hash": "e003aaa696",
+  "attempts": 0
+ },
+ "driver_seat": {
+  "owner": "auto",
+  "status": "pass",
+  "hash": "bbe1f7b543",
+  "attempts": 0
+ },
+ "ammo_rack": {
+  "owner": "auto",
+  "status": "pass",
+  "hash": "6fb16d4929",
+  "attempts": 0
+ },
+ "crew_gunner": {
+  "owner": "auto",
+  "status": "pass",
+  "hash": "aa6a3a3011",
+  "attempts": 0
+ },
+ "crew_commander": {
+  "owner": "auto",
+  "status": "pass",
+  "hash": "aa6a3a3011",
+  "attempts": 0
+ },
+ "crew_loader": {
+  "owner": "auto",
+  "status": "pass",
+  "hash": "aa6a3a3011",
+  "attempts": 0
+ }
+}

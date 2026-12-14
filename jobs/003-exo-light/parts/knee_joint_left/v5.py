@@ -1,0 +1,56 @@
+def build_knee_joint_left(bp: PartSpec) -> Object:
+    """Knee joint turning about X: cylinder with a curved knee cap plate on its front (-Y) side.
+
+    Input:  bp["size"] = [0.28, 0.26, 0.26] m (x width, y length, z height)
+    Output: one closed mesh Object, bbox == size +/- 5 %, centred on the origin, <= 250 tris
+    Frame:  asset faces -Y; +X is the asset's left; Z up
+    Build:
+      - w, l, h = bp["size"]; r = h / 2
+      - drum = K.cylinder(name, radius=r, depth=w, segments=16, axis="X")
+      - knee cap = K.box(name, (w - 0.06, 0.05, 0.16), bevel=0.015, bevel_segments=1); K.move(it, y=-l / 2 + 0.025); UNION   (front at -l/2)
+    """
+    w, l, h = bp["size"]
+    r = h / 2.0  # 0.13
+
+    # Main drum - cylinder along X axis (core knee joint body)
+    drum = K.cylinder("knee_drum", radius=r, depth=w, segments=16, axis="X")
+
+    # Knee cap plate - curved plate on front (-Y) side
+    cap_size = (w - 0.06, 0.05, 0.16)  # (0.22, 0.05, 0.16)
+    knee_cap = K.box("knee_cap", cap_size, bevel=0.015, bevel_segments=1)
+    K.move(knee_cap, y=-l / 2.0 + 0.025)  # front at -l/2
+
+    # Side housings - thin mechanical brackets on top and bottom, within drum envelope
+    top_housing = K.box("knee_top_housing", (w * 0.6, l * 0.25, h * 0.08))
+    K.move(top_housing, z=h / 2.0 - h * 0.04)
+
+    bot_housing = K.box("knee_bot_housing", (w * 0.6, l * 0.25, h * 0.08))
+    K.move(bot_housing, z=-h / 2.0 + h * 0.04)
+
+    # Bolts on knee cap - small cylinders for mechanical detail (4 segments each)
+    bolt_radius = 0.007
+    bolt_depth = 0.015
+    bolt_positions = [
+        (w * 0.32, -l / 2.0 + 0.025, h * 0.28),
+        (w * 0.32, -l / 2.0 + 0.025, -h * 0.28),
+        (-w * 0.32, -l / 2.0 + 0.025, h * 0.28),
+        (-w * 0.32, -l / 2.0 + 0.025, -h * 0.28),
+    ]
+    bolts = []
+    for bx, by, bz in bolt_positions:
+        bolt = K.cylinder("knee_bolt", bolt_radius, bolt_depth, segments=4, axis="Y")
+        K.move(bolt, x=bx, y=by, z=bz)
+        bolts.append(bolt)
+
+    # Exposed actuator rib - thin plate on top side of drum
+    rib = K.box("knee_rib", (w * 0.4, l * 0.12, h * 0.05))
+    K.move(rib, z=h / 2.0 - h * 0.025)
+
+    # Join everything together
+    all_objs = [drum, knee_cap, top_housing, bot_housing]
+    all_objs.extend(bolts)
+    all_objs.append(rib)
+
+    result = K.join("knee_joint_left", all_objs)
+    K.shade_auto(result, angle_deg=40)
+    return result

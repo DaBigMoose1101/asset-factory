@@ -1,0 +1,6 @@
+local/live.txt
+local/_doctor.json
+jobs/*/logs/
+*.blend1
+__pycache__/
+.codegraph/

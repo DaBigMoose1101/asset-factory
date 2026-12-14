@@ -1,0 +1,715 @@
+{
+ "asset": "exo_light",
+ "category": "mech",
+ "style": "grounded near-future military hardware, exposed frame and actuators with bolted armour plates, readable silhouette, mid-high poly detail",
+ "desc": "Powered exosuit, 2.6 m tall: a seated pilot inside an open tubular roll cage on the front of a spine frame with a power pack behind, digitigrade legs (thigh forward, shin back, long metatarsal forward to a three-toed foot), armoured arms ending in three-finger claws, and a 2x3 missile pod on the right shoulder.",
+ "units": "m",
+ "forward": "-Y",
+ "ground": true,
+ "budget": {
+  "tris_lod0": 15000
+ },
+ "materials": {
+  "armor_grey": {
+   "color": [
+    0.35,
+    0.37,
+    0.38
+   ],
+   "metallic": 0.45,
+   "roughness": 0.55
+  },
+  "frame_dark": {
+   "color": [
+    0.08,
+    0.08,
+    0.09
+   ],
+   "metallic": 0.8,
+   "roughness": 0.45
+  },
+  "accent_orange": {
+   "color": [
+    0.8,
+    0.35,
+    0.05
+   ],
+   "metallic": 0.2,
+   "roughness": 0.6
+  },
+  "pilot_suit": {
+   "color": [
+    0.15,
+    0.17,
+    0.2
+   ],
+   "metallic": 0.0,
+   "roughness": 0.8
+  },
+  "hitbox": {
+   "color": [
+    1.0,
+    0.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 1.0
+  }
+ },
+ "groups": {
+  "pelvis": {
+   "pivot": [
+    0,
+    0.1,
+    1.45
+   ]
+  },
+  "torso": {
+   "pivot": [
+    0,
+    0.25,
+    1.55
+   ],
+   "parent": "pelvis"
+  },
+  "pilot": {
+   "pivot": [
+    0,
+    -0.35,
+    1.6
+   ],
+   "parent": "torso"
+  },
+  "launcher": {
+   "pivot": [
+    -0.55,
+    0.3,
+    2.3
+   ],
+   "parent": "torso"
+  },
+  "upper_arm_l": {
+   "pivot": [
+    0.5,
+    0.25,
+    2.2
+   ],
+   "parent": "torso"
+  },
+  "upper_arm_r": {
+   "pivot": [
+    -0.5,
+    0.25,
+    2.2
+   ],
+   "parent": "torso"
+  },
+  "forearm_l": {
+   "pivot": [
+    0.58,
+    0.25,
+    1.6
+   ],
+   "parent": "upper_arm_l"
+  },
+  "forearm_r": {
+   "pivot": [
+    -0.58,
+    0.25,
+    1.6
+   ],
+   "parent": "upper_arm_r"
+  },
+  "thigh_l": {
+   "pivot": [
+    0.42,
+    0.1,
+    1.42
+   ],
+   "parent": "pelvis"
+  },
+  "thigh_r": {
+   "pivot": [
+    -0.42,
+    0.1,
+    1.42
+   ],
+   "parent": "pelvis"
+  },
+  "shin_l": {
+   "pivot": [
+    0.42,
+    -0.2,
+    0.85
+   ],
+   "parent": "thigh_l"
+  },
+  "shin_r": {
+   "pivot": [
+    -0.42,
+    -0.2,
+    0.85
+   ],
+   "parent": "thigh_r"
+  },
+  "foot_l": {
+   "pivot": [
+    0.42,
+    0.15,
+    0.35
+   ],
+   "parent": "shin_l"
+  },
+  "foot_r": {
+   "pivot": [
+    -0.42,
+    0.15,
+    0.35
+   ],
+   "parent": "shin_r"
+  }
+ },
+ "parts": [
+  {
+   "id": "pelvis_block",
+   "group": "pelvis",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.7,
+    0.4,
+    0.3
+   ],
+   "location": [
+    0,
+    0.1,
+    1.45
+   ],
+   "max_tris": 400,
+   "desc": "Central hip block: bevelled box narrower at the bottom, a bolted armour plate on its front (-Y) face, round axle bosses on both side faces."
+  },
+  {
+   "id": "hip_joint_left",
+   "group": "thigh_l",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.2,
+    0.3,
+    0.3
+   ],
+   "location": [
+    0.42,
+    0.1,
+    1.42
+   ],
+   "mirror_x": true,
+   "max_tris": 350,
+   "attach_to": "pelvis_block",
+   "desc": "Hip joint drum turning about X: cylinder with a raised cap and six bolts on its outer (+X) face."
+  },
+  {
+   "id": "thigh_left",
+   "group": "thigh_l",
+   "owner": "qwen",
+   "material": "armor_grey",
+   "size": [
+    0.24,
+    0.28,
+    0.66
+   ],
+   "location": [
+    0.42,
+    -0.05,
+    1.135
+   ],
+   "rotation": [
+    -28,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "max_tris": 500,
+   "attach_to": "hip_joint_left",
+   "desc": "Thigh segment built upright along Z (the blueprint tilts it): tapered box strut wider at the hip (+Z) end, a bevelled armour plate on its front (-Y) face, a piston down its back (+Y) face."
+  },
+  {
+   "id": "knee_joint_left",
+   "group": "shin_l",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.28,
+    0.26,
+    0.26
+   ],
+   "location": [
+    0.42,
+    -0.2,
+    0.85
+   ],
+   "mirror_x": true,
+   "max_tris": 250,
+   "attach_to": "thigh_left",
+   "desc": "Knee joint turning about X: cylinder with a curved knee cap plate on its front (-Y) side."
+  },
+  {
+   "id": "shin_left",
+   "group": "shin_l",
+   "owner": "qwen",
+   "material": "armor_grey",
+   "size": [
+    0.2,
+    0.24,
+    0.62
+   ],
+   "location": [
+    0.42,
+    -0.025,
+    0.6
+   ],
+   "rotation": [
+    35,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "max_tris": 450,
+   "attach_to": "knee_joint_left",
+   "desc": "Shin segment built upright along Z (the blueprint tilts it back): strut with a shin guard plate on its front (-Y) face and a piston down its back (+Y) face."
+  },
+  {
+   "id": "ankle_joint_left",
+   "group": "foot_l",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.22,
+    0.2,
+    0.2
+   ],
+   "location": [
+    0.42,
+    0.15,
+    0.35
+   ],
+   "mirror_x": true,
+   "max_tris": 300,
+   "attach_to": "shin_left",
+   "desc": "Ankle joint turning about X: cylinder with a bolted cap on its outer (+X) face."
+  },
+  {
+   "id": "metatarsal_left",
+   "group": "foot_l",
+   "owner": "qwen",
+   "material": "armor_grey",
+   "size": [
+    0.16,
+    0.18,
+    0.42
+   ],
+   "location": [
+    0.42,
+    0.0,
+    0.215
+   ],
+   "rotation": [
+    -48,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "max_tris": 400,
+   "attach_to": "ankle_joint_left",
+   "desc": "Long metatarsal strut built upright along Z (the blueprint tilts it forward): box strut with a coil-spring damper on its back (+Y) face."
+  },
+  {
+   "id": "foot_left",
+   "group": "foot_l",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.34,
+    0.6,
+    0.12
+   ],
+   "location": [
+    0.42,
+    -0.18,
+    0.06
+   ],
+   "mirror_x": true,
+   "max_tris": 400,
+   "attach_to": "metatarsal_left",
+   "desc": "Three-toed foot: central pad, three wedge toes splayed forward (-Y), a rear heel spur toward +Y."
+  },
+  {
+   "id": "torso_frame",
+   "group": "torso",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.8,
+    0.45,
+    0.85
+   ],
+   "location": [
+    0,
+    0.25,
+    1.95
+   ],
+   "max_tris": 600,
+   "attach_to": "pelvis_block",
+   "desc": "Spine frame behind the pilot: back plate, two vertical side rails, a shoulder yoke across the top."
+  },
+  {
+   "id": "power_pack",
+   "group": "torso",
+   "owner": "qwen",
+   "material": "armor_grey",
+   "size": [
+    0.75,
+    0.4,
+    0.7
+   ],
+   "location": [
+    0,
+    0.6,
+    1.95
+   ],
+   "max_tris": 600,
+   "attach_to": "torso_frame",
+   "desc": "Backpack power unit: box with bevelled rear edges, two vent grilles on its rear (+Y) face, two exhaust stacks on top."
+  },
+  {
+   "id": "cockpit_cage",
+   "group": "torso",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.95,
+    0.95,
+    1.2
+   ],
+   "location": [
+    0,
+    -0.35,
+    1.85
+   ],
+   "max_tris": 1400,
+   "attach_to": "torso_frame",
+   "desc": "Open tubular roll cage around the seated pilot: floor plate with a footrest, four corner posts, two roof hoops and a top spine bar, open on all sides."
+  },
+  {
+   "id": "seat",
+   "group": "torso",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.5,
+    0.5,
+    0.8
+   ],
+   "location": [
+    0,
+    -0.225,
+    1.85
+   ],
+   "max_tris": 300,
+   "attach_to": "torso_frame",
+   "desc": "Pilot seat: seat pan, tall backrest against the frame, headrest, two side bolsters."
+  },
+  {
+   "id": "pilot",
+   "group": "pilot",
+   "owner": "qwen",
+   "material": "pilot_suit",
+   "size": [
+    0.5,
+    0.65,
+    1.15
+   ],
+   "location": [
+    0,
+    -0.4,
+    1.825
+   ],
+   "max_tris": 900,
+   "attach_to": "seat",
+   "desc": "Seated pilot figure made of simple primitives: helmeted head, torso, arms reaching forward, thighs forward, shins down to the footrest."
+  },
+  {
+   "id": "control_bar",
+   "group": "torso",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.85,
+    0.2,
+    0.25
+   ],
+   "location": [
+    0,
+    -0.65,
+    1.85
+   ],
+   "max_tris": 320,
+   "attach_to": "cockpit_cage",
+   "desc": "Control bar across the cage front at hand height: round bar between the cage sides with two upright grips."
+  },
+  {
+   "id": "sensor_head",
+   "group": "torso",
+   "owner": "qwen",
+   "material": "accent_orange",
+   "size": [
+    0.3,
+    0.2,
+    0.14
+   ],
+   "location": [
+    0.2,
+    -0.65,
+    2.52
+   ],
+   "max_tris": 300,
+   "attach_to": "cockpit_cage",
+   "desc": "Sensor head on the cage roof: bevelled box with two round lens recesses on its front (-Y) face and a mounting foot."
+  },
+  {
+   "id": "shoulder_left",
+   "group": "upper_arm_l",
+   "owner": "qwen",
+   "material": "armor_grey",
+   "size": [
+    0.32,
+    0.42,
+    0.3
+   ],
+   "location": [
+    0.56,
+    0.25,
+    2.2
+   ],
+   "mirror_x": true,
+   "max_tris": 400,
+   "attach_to": "torso_frame",
+   "desc": "Shoulder pauldron: bevelled armour shell sloping down toward the outer (+X) side, a joint drum underneath turning about X."
+  },
+  {
+   "id": "upper_arm_left",
+   "group": "upper_arm_l",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.18,
+    0.2,
+    0.5
+   ],
+   "location": [
+    0.58,
+    0.25,
+    1.85
+   ],
+   "mirror_x": true,
+   "max_tris": 300,
+   "attach_to": "shoulder_left",
+   "desc": "Upper arm strut hanging down: box strut with a bolted armour plate on its outer (+X) face."
+  },
+  {
+   "id": "elbow_joint_left",
+   "group": "forearm_l",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.24,
+    0.18,
+    0.18
+   ],
+   "location": [
+    0.58,
+    0.25,
+    1.6
+   ],
+   "mirror_x": true,
+   "max_tris": 200,
+   "attach_to": "upper_arm_left",
+   "desc": "Elbow joint turning about X: cylinder with bolted caps on both ends."
+  },
+  {
+   "id": "forearm_left",
+   "group": "forearm_l",
+   "owner": "qwen",
+   "material": "armor_grey",
+   "size": [
+    0.2,
+    0.22,
+    0.48
+   ],
+   "location": [
+    0.58,
+    0.025,
+    1.5
+   ],
+   "rotation": [
+    -66,
+    0,
+    0
+   ],
+   "mirror_x": true,
+   "max_tris": 400,
+   "attach_to": "elbow_joint_left",
+   "desc": "Forearm built upright along Z (the blueprint tilts it forward): armoured box wider at the wrist end (-Z), a piston along its inner (-X) face."
+  },
+  {
+   "id": "hand_left",
+   "group": "forearm_l",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.2,
+    0.25,
+    0.22
+   ],
+   "location": [
+    0.58,
+    -0.3,
+    1.38
+   ],
+   "mirror_x": true,
+   "max_tris": 400,
+   "attach_to": "forearm_left",
+   "desc": "Three-finger claw pointing forward (-Y): palm block, two jointed fingers on top and an opposed thumb below, all angled slightly inward."
+  },
+  {
+   "id": "launcher_mount",
+   "group": "launcher",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.2,
+    0.25,
+    0.12
+   ],
+   "location": [
+    -0.5,
+    0.3,
+    2.32
+   ],
+   "max_tris": 150,
+   "attach_to": "torso_frame",
+   "desc": "Launcher swivel mount: short round turntable on a small base block."
+  },
+  {
+   "id": "launcher_pod",
+   "group": "launcher",
+   "owner": "qwen",
+   "material": "accent_orange",
+   "size": [
+    0.36,
+    0.7,
+    0.3
+   ],
+   "location": [
+    -0.6,
+    0.25,
+    2.45
+   ],
+   "max_tris": 600,
+   "attach_to": "launcher_mount",
+   "desc": "Missile pod on the right shoulder: bevelled box with a 2x3 grid of round tube openings on its front (-Y) face, a side rail on its outer (-X) face and two exhaust ports on its rear (+Y) face."
+  },
+  {
+   "id": "power_cell",
+   "group": "torso",
+   "role": "component",
+   "owner": "auto",
+   "shape": "box",
+   "material": "hitbox",
+   "size": [
+    0.5,
+    0.28,
+    0.44
+   ],
+   "location": [
+    0,
+    0.6,
+    1.9
+   ]
+  },
+  {
+   "id": "launcher_ammo",
+   "group": "launcher",
+   "role": "component",
+   "owner": "auto",
+   "shape": "box",
+   "material": "hitbox",
+   "size": [
+    0.24,
+    0.4,
+    0.2
+   ],
+   "location": [
+    -0.6,
+    0.3,
+    2.45
+   ]
+  }
+ ],
+ "sockets": [
+  {
+   "name": "launcher_muzzle",
+   "group": "launcher",
+   "location": [
+    -0.6,
+    -0.1,
+    2.45
+   ]
+  },
+  {
+   "name": "pilot_eye",
+   "group": "pilot",
+   "location": [
+    0,
+    -0.45,
+    2.3
+   ]
+  },
+  {
+   "name": "hand_l",
+   "group": "forearm_l",
+   "location": [
+    0.58,
+    -0.43,
+    1.38
+   ]
+  },
+  {
+   "name": "hand_r",
+   "group": "forearm_r",
+   "location": [
+    -0.58,
+    -0.43,
+    1.38
+   ]
+  },
+  {
+   "name": "exhaust_l",
+   "group": "torso",
+   "location": [
+    0.2,
+    0.65,
+    2.32
+   ]
+  },
+  {
+   "name": "exhaust_r",
+   "group": "torso",
+   "location": [
+    -0.2,
+    0.65,
+    2.32
+   ]
+  }
+ ]
+}

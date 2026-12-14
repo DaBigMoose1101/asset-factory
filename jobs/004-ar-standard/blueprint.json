@@ -1,0 +1,365 @@
+{
+ "asset": "ar_standard",
+ "category": "small_arms",
+ "style": "grounded near-future military firearm, polymer furniture over a steel core, crisp machined edges, mid-high poly detail",
+ "desc": "Standard bullpup assault rifle, faction 1, about 0.82 m long, muzzle toward -Y: pistol grip and trigger ahead of a straight box magazine, long receiver shell running back to the butt, ventilated handguard and short barrel at the front, picatinny rail along the whole top with folding iron sights.",
+ "units": "m",
+ "forward": "-Y",
+ "ground": false,
+ "budget": {
+  "tris_lod0": 7000
+ },
+ "materials": {
+  "polymer_olive": {
+   "color": [
+    0.25,
+    0.27,
+    0.18
+   ],
+   "metallic": 0.0,
+   "roughness": 0.6
+  },
+  "polymer_black": {
+   "color": [
+    0.05,
+    0.05,
+    0.055
+   ],
+   "metallic": 0.0,
+   "roughness": 0.55
+  },
+  "metal_dark": {
+   "color": [
+    0.12,
+    0.12,
+    0.13
+   ],
+   "metallic": 0.8,
+   "roughness": 0.4
+  },
+  "rubber": {
+   "color": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "metallic": 0.0,
+   "roughness": 0.9
+  }
+ },
+ "groups": {
+  "receiver": {
+   "pivot": [
+    0,
+    0,
+    0
+   ]
+  },
+  "magazine": {
+   "pivot": [
+    0,
+    0.11,
+    0.0
+   ],
+   "parent": "receiver"
+  },
+  "charging_handle": {
+   "pivot": [
+    0.045,
+    -0.2,
+    0.075
+   ],
+   "parent": "receiver"
+  }
+ },
+ "parts": [
+  {
+   "id": "receiver_body",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "polymer_olive",
+   "size": [
+    0.065,
+    0.62,
+    0.14
+   ],
+   "location": [
+    0,
+    -0.02,
+    0.04
+   ],
+   "max_tris": 1500,
+   "desc": "Bullpup receiver shell, a side-profile extrusion: slim front over the trigger, deeper stock section at the rear, ejection port on the right (-X) side behind the grip, selector on the left (+X) side, three shallow grooves along each rear side."
+  },
+  {
+   "id": "handguard",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "polymer_black",
+   "size": [
+    0.06,
+    0.18,
+    0.08
+   ],
+   "location": [
+    0,
+    -0.34,
+    0.06
+   ],
+   "max_tris": 900,
+   "attach_to": "receiver_body",
+   "desc": "Handguard around the barrel ahead of the receiver: rounded-square tube shape, a row of vent slots on each side, accessory slots underneath."
+  },
+  {
+   "id": "barrel",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "metal_dark",
+   "size": [
+    0.032,
+    0.09,
+    0.032
+   ],
+   "location": [
+    0,
+    -0.465,
+    0.06
+   ],
+   "max_tris": 500,
+   "attach_to": "handguard",
+   "desc": "Exposed barrel end along Y with a slotted flash hider at the -Y end and a hollow bore."
+  },
+  {
+   "id": "top_rail",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "metal_dark",
+   "size": [
+    0.025,
+    0.5,
+    0.015
+   ],
+   "location": [
+    0,
+    -0.1,
+    0.1175
+   ],
+   "max_tris": 700,
+   "attach_to": "receiver_body",
+   "desc": "Picatinny rail along Y: flat base, dovetail top with bevelled sides, evenly spaced cross slots."
+  },
+  {
+   "id": "front_sight",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "metal_dark",
+   "size": [
+    0.022,
+    0.025,
+    0.035
+   ],
+   "location": [
+    0,
+    -0.32,
+    0.1425
+   ],
+   "max_tris": 200,
+   "attach_to": "top_rail",
+   "desc": "Folding front iron sight: rail clamp base, two protective ears and a thin centre post."
+  },
+  {
+   "id": "rear_sight",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "metal_dark",
+   "size": [
+    0.022,
+    0.03,
+    0.03
+   ],
+   "location": [
+    0,
+    0.08,
+    0.14
+   ],
+   "max_tris": 200,
+   "attach_to": "top_rail",
+   "desc": "Folding rear iron sight: rail clamp base and an upright aperture plate with a round peep hole and side guards."
+  },
+  {
+   "id": "pistol_grip",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "polymer_black",
+   "size": [
+    0.03,
+    0.05,
+    0.13
+   ],
+   "location": [
+    0,
+    0.01,
+    -0.06
+   ],
+   "rotation": [
+    15,
+    0,
+    0
+   ],
+   "max_tris": 400,
+   "attach_to": "receiver_body",
+   "desc": "Pistol grip built upright along Z (the blueprint rakes it back): rounded grip with three finger grooves on its front (-Y) face, a palm swell at the back, a flat base cap."
+  },
+  {
+   "id": "trigger_guard",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "polymer_black",
+   "size": [
+    0.02,
+    0.08,
+    0.04
+   ],
+   "location": [
+    0,
+    -0.045,
+    -0.02
+   ],
+   "max_tris": 300,
+   "attach_to": "receiver_body",
+   "desc": "Trigger guard loop under the receiver ahead of the grip, with a curved trigger blade inside the loop."
+  },
+  {
+   "id": "magazine",
+   "group": "magazine",
+   "owner": "qwen",
+   "material": "polymer_black",
+   "size": [
+    0.025,
+    0.075,
+    0.17
+   ],
+   "location": [
+    0,
+    0.11,
+    -0.065
+   ],
+   "max_tris": 500,
+   "attach_to": "receiver_body",
+   "desc": "Straight box magazine: tall box with rounded front and back edges, two vertical ribs on each side, a row of witness holes on the left (+X) side, a wider base plate."
+  },
+  {
+   "id": "mag_well",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "polymer_olive",
+   "size": [
+    0.04,
+    0.09,
+    0.03
+   ],
+   "location": [
+    0,
+    0.11,
+    -0.025
+   ],
+   "max_tris": 200,
+   "attach_to": "receiver_body",
+   "desc": "Flared magazine well collar under the receiver: rectangular ring around the magazine opening, flaring wider toward the bottom."
+  },
+  {
+   "id": "charging_handle",
+   "group": "charging_handle",
+   "owner": "qwen",
+   "material": "metal_dark",
+   "size": [
+    0.03,
+    0.04,
+    0.02
+   ],
+   "location": [
+    0.0475,
+    -0.2,
+    0.075
+   ],
+   "max_tris": 150,
+   "attach_to": "receiver_body",
+   "desc": "Side charging handle sticking out of the left (+X) side: short stem and a knurled-looking knob with three grooves."
+  },
+  {
+   "id": "butt_pad",
+   "group": "receiver",
+   "owner": "qwen",
+   "material": "rubber",
+   "size": [
+    0.06,
+    0.02,
+    0.13
+   ],
+   "location": [
+    0,
+    0.3,
+    0.04
+   ],
+   "max_tris": 260,
+   "attach_to": "receiver_body",
+   "desc": "Rubber butt pad on the rear (+Y) end of the stock: rounded-rectangle plate with three horizontal grip ridges on its rear face."
+  }
+ ],
+ "sockets": [
+  {
+   "name": "muzzle",
+   "group": "receiver",
+   "location": [
+    0,
+    -0.51,
+    0.06
+   ]
+  },
+  {
+   "name": "grip_r",
+   "group": "receiver",
+   "location": [
+    0,
+    0.01,
+    -0.06
+   ]
+  },
+  {
+   "name": "grip_l",
+   "group": "receiver",
+   "location": [
+    0,
+    -0.34,
+    0.02
+   ]
+  },
+  {
+   "name": "sight",
+   "group": "receiver",
+   "location": [
+    0,
+    0.12,
+    0.155
+   ]
+  },
+  {
+   "name": "mag_attach",
+   "group": "magazine",
+   "location": [
+    0,
+    0.11,
+    0.0
+   ]
+  },
+  {
+   "name": "eject_port",
+   "group": "receiver",
+   "location": [
+    -0.035,
+    0.06,
+    0.07
+   ]
+  }
+ ]
+}

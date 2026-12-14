@@ -1,0 +1,93 @@
+{
+  "asset": "ar_standard",
+  "groups": {
+    "receiver": {
+      "tris": 2462,
+      "dims_m": [
+        0.063,
+        0.823,
+        0.289
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "materials": [
+        "polymer_olive",
+        "polymer_black",
+        "metal_dark",
+        "rubber"
+      ]
+    },
+    "magazine": {
+      "tris": 308,
+      "dims_m": [
+        0.025,
+        0.075,
+        0.17
+      ],
+      "pivot": [
+        0,
+        0.11,
+        0.0
+      ],
+      "materials": [
+        "polymer_black"
+      ]
+    },
+    "charging_handle": {
+      "tris": 108,
+      "dims_m": [
+        0.03,
+        0.04,
+        0.02
+      ],
+      "pivot": [
+        0.045,
+        -0.2,
+        0.075
+      ],
+      "materials": [
+        "metal_dark"
+      ]
+    }
+  },
+  "lod_tris": {
+    "LOD0": 2892,
+    "LOD1": 1446,
+    "LOD2": 720
+  },
+  "collision_hulls": 3,
+  "sockets": [
+    "SOCKET_muzzle",
+    "SOCKET_grip_r",
+    "SOCKET_grip_l",
+    "SOCKET_sight",
+    "SOCKET_mag_attach",
+    "SOCKET_eject_port"
+  ],
+  "components": [],
+  "files": {
+    "fbx": {
+      "path": "SM_ar_standard.fbx",
+      "kb": 125.5
+    },
+    "lod1_fbx": {
+      "path": "SM_ar_standard_LOD1.fbx",
+      "kb": 74.5
+    },
+    "lod2_fbx": {
+      "path": "SM_ar_standard_LOD2.fbx",
+      "kb": 51.4
+    },
+    "glb": {
+      "path": "ar_standard.glb",
+      "kb": 167.0
+    },
+    "blend": {
+      "path": "ar_standard.blend",
+      "kb": 169.6
+    }
+  }
+}

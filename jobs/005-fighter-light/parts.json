@@ -1,0 +1,110 @@
+{
+ "fuselage_front": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "2bd1ceb757",
+  "attempts": 1
+ },
+ "fuselage_mid": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "587b2f9b89",
+  "attempts": 1
+ },
+ "tail_section": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "84c795cf5a",
+  "attempts": 1
+ },
+ "canopy": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "f1382c38e7",
+  "attempts": 1
+ },
+ "dorsal_spine": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "7a46e2a17f",
+  "attempts": 1
+ },
+ "rcs_block": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "7ed971b447",
+  "attempts": 1
+ },
+ "engine_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "e72d7528f5",
+  "attempts": 1
+ },
+ "engine_nozzle_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "bb08a9e99e",
+  "attempts": 1
+ },
+ "vertical_fin_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "c42f8947c3",
+  "attempts": 1
+ },
+ "wing_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "92b4692114",
+  "attempts": 1
+ },
+ "wingtip_cannon_left": {
+  "owner": "claude-fallback",
+  "status": "pass",
+  "hash": "272432f8c3",
+  "attempts": 1
+ },
+ "missile_pylon_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "c2cdf86ab4",
+  "attempts": 1
+ },
+ "chin_turret": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "35b7f39a3b",
+  "attempts": 1
+ },
+ "chin_guns": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "cf091d86f1",
+  "attempts": 1
+ },
+ "pilot": {
+  "owner": "auto",
+  "status": "pass",
+  "hash": "86125c849e",
+  "attempts": 0
+ },
+ "reactor": {
+  "owner": "auto",
+  "status": "pass",
+  "hash": "a79e0db397",
+  "attempts": 0
+ },
+ "ammo_bay": {
+  "owner": "auto",
+  "status": "pass",
+  "hash": "b5583a4b01",
+  "attempts": 0
+ },
+ "engine_core_left": {
+  "owner": "auto",
+  "status": "pass",
+  "hash": "77cc248607",
+  "attempts": 0
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "mode": "parts",
+ "blender": "5.3.0",
+ "parts": [
+  {
+   "id": "roof_mg",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 0.300 m, expected 0.300 +/- 0.015"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 1.225 m, expected 1.200 +/- 0.060"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 0.355 m, expected 0.350 +/- 0.017"
+    },
+    {
+     "name": "tri_budget",
+     "ok": true,
+     "detail": "156 tris, budget 400"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 0.0188 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 96,
+    "faces": 66,
+    "tris": 156,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 0.018757978101556178
+   },
+   "seconds": 0.0
+  }
+ ]
+}

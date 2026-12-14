@@ -1,0 +1,92 @@
+{
+  "asset": "railgun",
+  "groups": {
+    "receiver": {
+      "tris": 2802,
+      "dims_m": [
+        0.1,
+        1.365,
+        0.413
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "materials": [
+        "body_grey",
+        "rail_copper",
+        "polymer_black"
+      ]
+    },
+    "magazine": {
+      "tris": 148,
+      "dims_m": [
+        0.035,
+        0.09,
+        0.15
+      ],
+      "pivot": [
+        0,
+        -0.14,
+        -0.03
+      ],
+      "materials": [
+        "body_grey"
+      ]
+    },
+    "power_cell": {
+      "tris": 180,
+      "dims_m": [
+        0.03,
+        0.16,
+        0.06
+      ],
+      "pivot": [
+        0.045,
+        0.1,
+        0.06
+      ],
+      "materials": [
+        "accent_cyan"
+      ]
+    }
+  },
+  "lod_tris": {
+    "LOD0": 3130,
+    "LOD1": 1564,
+    "LOD2": 780
+  },
+  "collision_hulls": 3,
+  "sockets": [
+    "SOCKET_muzzle",
+    "SOCKET_grip_r",
+    "SOCKET_grip_l",
+    "SOCKET_sight",
+    "SOCKET_mag_attach",
+    "SOCKET_eject_port"
+  ],
+  "components": [],
+  "files": {
+    "fbx": {
+      "path": "SM_railgun.fbx",
+      "kb": 122.9
+    },
+    "lod1_fbx": {
+      "path": "SM_railgun_LOD1.fbx",
+      "kb": 76.5
+    },
+    "lod2_fbx": {
+      "path": "SM_railgun_LOD2.fbx",
+      "kb": 52.4
+    },
+    "glb": {
+      "path": "railgun.glb",
+      "kb": 174.9
+    },
+    "blend": {
+      "path": "railgun.blend",
+      "kb": 172.1
+    }
+  }
+}

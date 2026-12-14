@@ -1,0 +1,8 @@
+{
+ "outcome": "out_of_steps",
+ "summary": "stopped after 14 tool rounds",
+ "steps": 14,
+ "tokens_in": 138012,
+ "tokens_out": 12832,
+ "seconds": 303.1
+}

@@ -1,0 +1,146 @@
+{
+ "pelvis_block": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "ff0290d922",
+  "attempts": 2
+ },
+ "hip_joint_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "eb1b4b8b32",
+  "attempts": 1
+ },
+ "thigh_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "4cd287261f",
+  "attempts": 1
+ },
+ "knee_joint_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "5cfe6bb19c",
+  "attempts": 1
+ },
+ "shin_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "20b81c99ee",
+  "attempts": 1
+ },
+ "ankle_joint_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "e5dbee9e88",
+  "attempts": 1
+ },
+ "metatarsal_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "6bd43cb5ac",
+  "attempts": 1
+ },
+ "foot_left": {
+  "owner": "claude-fallback",
+  "status": "pass",
+  "hash": "a2a1c3a425",
+  "attempts": 1
+ },
+ "torso_frame": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "e25079ca36",
+  "attempts": 1
+ },
+ "power_pack": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "d52dd7c963",
+  "attempts": 1
+ },
+ "cockpit_cage": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "52d2914719",
+  "attempts": 1
+ },
+ "seat": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "406b060205",
+  "attempts": 1
+ },
+ "pilot": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "80497eb8b3",
+  "attempts": 1
+ },
+ "control_bar": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "c26289e748",
+  "attempts": 1
+ },
+ "sensor_head": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "d76e28bf4c",
+  "attempts": 1
+ },
+ "shoulder_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "e129bf76ed",
+  "attempts": 1
+ },
+ "upper_arm_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "4fbf5197d5",
+  "attempts": 1
+ },
+ "elbow_joint_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "ecd7176b38",
+  "attempts": 1
+ },
+ "forearm_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "158868ab82",
+  "attempts": 1
+ },
+ "hand_left": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "ccad9b5107",
+  "attempts": 1
+ },
+ "launcher_mount": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "0adaa8915b",
+  "attempts": 1
+ },
+ "launcher_pod": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "40ba3fc8c8",
+  "attempts": 1
+ },
+ "power_cell": {
+  "owner": "auto",
+  "status": "pass",
+  "hash": "8d608d19fc",
+  "attempts": 0
+ },
+ "launcher_ammo": {
+  "owner": "auto",
+  "status": "pass",
+  "hash": "c35b179b57",
+  "attempts": 0
+ }
+}

@@ -1,0 +1,286 @@
+{
+  "asset": "exo_light",
+  "groups": {
+    "pelvis": {
+      "tris": 236,
+      "dims_m": [
+        0.7,
+        0.4,
+        0.3
+      ],
+      "pivot": [
+        0,
+        0.1,
+        1.45
+      ],
+      "materials": [
+        "frame_dark"
+      ]
+    },
+    "thigh_l": {
+      "tris": 444,
+      "dims_m": [
+        0.239,
+        0.537,
+        0.766
+      ],
+      "pivot": [
+        0.42,
+        0.1,
+        1.42
+      ],
+      "materials": [
+        "frame_dark",
+        "armor_grey"
+      ]
+    },
+    "thigh_r": {
+      "tris": 444,
+      "dims_m": [
+        0.239,
+        0.537,
+        0.766
+      ],
+      "pivot": [
+        -0.42,
+        0.1,
+        1.42
+      ],
+      "materials": [
+        "frame_dark",
+        "armor_grey"
+      ]
+    },
+    "shin_l": {
+      "tris": 468,
+      "dims_m": [
+        0.28,
+        0.533,
+        0.667
+      ],
+      "pivot": [
+        0.42,
+        -0.2,
+        0.85
+      ],
+      "materials": [
+        "frame_dark",
+        "armor_grey"
+      ]
+    },
+    "shin_r": {
+      "tris": 468,
+      "dims_m": [
+        0.28,
+        0.533,
+        0.667
+      ],
+      "pivot": [
+        -0.42,
+        -0.2,
+        0.85
+      ],
+      "materials": [
+        "frame_dark",
+        "armor_grey"
+      ]
+    },
+    "foot_l": {
+      "tris": 448,
+      "dims_m": [
+        0.339,
+        0.733,
+        0.45
+      ],
+      "pivot": [
+        0.42,
+        0.15,
+        0.35
+      ],
+      "materials": [
+        "frame_dark",
+        "armor_grey"
+      ]
+    },
+    "foot_r": {
+      "tris": 448,
+      "dims_m": [
+        0.339,
+        0.733,
+        0.45
+      ],
+      "pivot": [
+        -0.42,
+        0.15,
+        0.35
+      ],
+      "materials": [
+        "frame_dark",
+        "armor_grey"
+      ]
+    },
+    "torso": {
+      "tris": 2012,
+      "dims_m": [
+        0.95,
+        1.625,
+        1.342
+      ],
+      "pivot": [
+        0,
+        0.25,
+        1.55
+      ],
+      "materials": [
+        "frame_dark",
+        "armor_grey",
+        "accent_orange"
+      ]
+    },
+    "pilot": {
+      "tris": 632,
+      "dims_m": [
+        0.52,
+        0.645,
+        1.15
+      ],
+      "pivot": [
+        0,
+        -0.35,
+        1.6
+      ],
+      "materials": [
+        "pilot_suit"
+      ]
+    },
+    "upper_arm_l": {
+      "tris": 360,
+      "dims_m": [
+        0.32,
+        0.42,
+        0.748
+      ],
+      "pivot": [
+        0.5,
+        0.25,
+        2.2
+      ],
+      "materials": [
+        "armor_grey",
+        "frame_dark"
+      ]
+    },
+    "upper_arm_r": {
+      "tris": 360,
+      "dims_m": [
+        0.32,
+        0.42,
+        0.748
+      ],
+      "pivot": [
+        -0.5,
+        0.25,
+        2.2
+      ],
+      "materials": [
+        "armor_grey",
+        "frame_dark"
+      ]
+    },
+    "forearm_l": {
+      "tris": 512,
+      "dims_m": [
+        0.24,
+        0.765,
+        0.42
+      ],
+      "pivot": [
+        0.58,
+        0.25,
+        1.6
+      ],
+      "materials": [
+        "frame_dark",
+        "armor_grey"
+      ]
+    },
+    "forearm_r": {
+      "tris": 512,
+      "dims_m": [
+        0.24,
+        0.765,
+        0.42
+      ],
+      "pivot": [
+        -0.58,
+        0.25,
+        1.6
+      ],
+      "materials": [
+        "frame_dark",
+        "armor_grey"
+      ]
+    },
+    "launcher": {
+      "tris": 554,
+      "dims_m": [
+        0.38,
+        0.7,
+        0.34
+      ],
+      "pivot": [
+        -0.55,
+        0.3,
+        2.3
+      ],
+      "materials": [
+        "frame_dark",
+        "accent_orange"
+      ]
+    }
+  },
+  "lod_tris": {
+    "LOD0": 7898,
+    "LOD1": 3948,
+    "LOD2": 1968
+  },
+  "collision_hulls": 14,
+  "sockets": [
+    "SOCKET_launcher_muzzle",
+    "SOCKET_pilot_eye",
+    "SOCKET_hand_l",
+    "SOCKET_hand_r",
+    "SOCKET_exhaust_l",
+    "SOCKET_exhaust_r"
+  ],
+  "components": [
+    "CMP_exo_light_power_cell",
+    "CMP_exo_light_launcher_ammo"
+  ],
+  "files": {
+    "fbx": {
+      "path": "SM_exo_light.fbx",
+      "kb": 346.1
+    },
+    "components_fbx": {
+      "path": "CMP_exo_light.fbx",
+      "kb": 16.9
+    },
+    "lod1_fbx": {
+      "path": "SM_exo_light_LOD1.fbx",
+      "kb": 207.2
+    },
+    "lod2_fbx": {
+      "path": "SM_exo_light_LOD2.fbx",
+      "kb": 134.9
+    },
+    "glb": {
+      "path": "exo_light.glb",
+      "kb": 472.6
+    },
+    "blend": {
+      "path": "exo_light.blend",
+      "kb": 288.5
+    }
+  }
+}

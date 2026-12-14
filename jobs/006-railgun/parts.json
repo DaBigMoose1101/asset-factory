@@ -1,0 +1,86 @@
+{
+ "receiver_block": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "bc9b0750e1",
+  "attempts": 1
+ },
+ "rail_assembly": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "ffc0824090",
+  "attempts": 1
+ },
+ "muzzle_block": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "ceafab3452",
+  "attempts": 1
+ },
+ "capacitor_bank": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "0bfe8a5ff4",
+  "attempts": 1
+ },
+ "top_rail": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "84819aff23",
+  "attempts": 1
+ },
+ "scope_mount": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "659075f230",
+  "attempts": 1
+ },
+ "scope": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "82a933ca12",
+  "attempts": 1
+ },
+ "stock": {
+  "owner": "claude-fallback",
+  "status": "pass",
+  "hash": "a5d6dd2d7d",
+  "attempts": 1
+ },
+ "butt_pad": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "1c260bcef4",
+  "attempts": 1
+ },
+ "pistol_grip": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "727e1dffc5",
+  "attempts": 1
+ },
+ "trigger_guard": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "c7a4c1c4d6",
+  "attempts": 1
+ },
+ "magazine": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "be72c7b7b1",
+  "attempts": 1
+ },
+ "mag_well": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "88ef81b7b6",
+  "attempts": 1
+ },
+ "power_cell": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "16312b2a46",
+  "attempts": 1
+ }
+}

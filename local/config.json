@@ -1,0 +1,75 @@
+{
+ "llm": {
+  "api": "openai",
+  "endpoint": "http://127.0.0.1:8080",
+  "model": "unsloth/Qwen3.6-35B-A3B-GGUF:Q4_K_M",
+  "num_ctx": 32768,
+  "roles": {
+   "worker": {
+    "thinking": true,
+    "preserve_thinking": true,
+    "max_tokens": 12000,
+    "timeout_s": 900,
+    "max_steps_part": 14,
+    "max_steps_assembly": 12,
+    "sampling": {
+     "temperature": 0.6,
+     "top_p": 0.95,
+     "top_k": 20,
+     "min_p": 0.0,
+     "presence_penalty": 0.0,
+     "repeat_penalty": 1.0
+    }
+   }
+  }
+ },
+ "blender": {
+  "cmd": [
+   "/home/porter/blender/blender",
+   "-b",
+   "--factory-startup",
+   "--python-exit-code",
+   "1",
+   "--python",
+   "{runner}",
+   "--"
+  ],
+  "timeout_s": 180,
+  "render_timeout_s": 600
+ },
+ "checks": {
+  "size_tol_rel": 0.05,
+  "size_tol_abs": 0.01,
+  "attach_tol": 0.02,
+  "hard_edge_deg": 40
+ },
+ "render": {
+  "engines": [
+   "BLENDER_WORKBENCH",
+   "CYCLES"
+  ]
+ },
+ "prep": {
+  "weld_m": 0.0005,
+  "hard_edge_deg": 40,
+  "uv_units_per_m": 1.0,
+  "lod_ratios": [
+   1.0,
+   0.5,
+   0.25
+  ],
+  "collision": true,
+  "glb": true,
+  "fbx": {
+   "apply_unit_scale": true,
+   "apply_scale_options": "FBX_SCALE_UNITS",
+   "mesh_smooth_type": "FACE",
+   "add_leaf_bones": false,
+   "axis_forward": "-Z",
+   "axis_up": "Y",
+   "use_mesh_modifiers": true
+  }
+ },
+ "approval": "human",
+ "library": "library"
+}

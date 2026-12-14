@@ -1,0 +1,1268 @@
+{
+ "mode": "blockout",
+ "blender": "5.3.0",
+ "parts": [
+  {
+   "id": "fuselage_front",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 1.800 m, expected 1.800 +/- 0.090"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 5.500 m, expected 5.500 +/- 0.275"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 1.500 m, expected 1.500 +/- 0.075"
+    },
+    {
+     "name": "tri_budget",
+     "ok": true,
+     "detail": "12 tris, budget 900"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 14.8500 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 8,
+    "faces": 6,
+    "tris": 12,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 14.849999606609344
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "fuselage_mid",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 2.400 m, expected 2.400 +/- 0.120"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 5.000 m, expected 5.000 +/- 0.250"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 1.800 m, expected 1.800 +/- 0.090"
+    },
+    {
+     "name": "tri_budget",
+     "ok": true,
+     "detail": "12 tris, budget 900"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 21.6000 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 8,
+    "faces": 6,
+    "tris": 12,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 21.60000028610227
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "tail_section",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 1.200 m, expected 1.200 +/- 0.060"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 3.000 m, expected 3.000 +/- 0.150"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 1.000 m, expected 1.000 +/- 0.050"
+    },
+    {
+     "name": "tri_budget",
+     "ok": true,
+     "detail": "12 tris, budget 500"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 3.6000 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 8,
+    "faces": 6,
+    "tris": 12,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 3.6000001430511475
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "canopy",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 0.900 m, expected 0.900 +/- 0.045"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 2.200 m, expected 2.200 +/- 0.110"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 0.600 m, expected 0.600 +/- 0.030"
+    },
+    {
+     "name": "tri_budget",
+     "ok": true,
+     "detail": "12 tris, budget 400"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 1.1880 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 8,
+    "faces": 6,
+    "tris": 12,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 1.188000041484832
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "dorsal_spine",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 0.500 m, expected 0.500 +/- 0.025"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 4.500 m, expected 4.500 +/- 0.225"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 0.350 m, expected 0.350 +/- 0.017"
+    },
+    {
+     "name": "tri_budget",
+     "ok": true,
+     "detail": "12 tris, budget 500"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 0.7875 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 8,
+    "faces": 6,
+    "tris": 12,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 0.7874999865889549
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "rcs_block",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 0.250 m, expected 0.250 +/- 0.013"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 0.250 m, expected 0.250 +/- 0.013"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 0.250 m, expected 0.250 +/- 0.013"
+    },
+    {
+     "name": "tri_budget",
+     "ok": true,
+     "detail": "12 tris, budget 150"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 0.0156 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 8,
+    "faces": 6,
+    "tris": 12,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 0.015624999999999998
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "engine_left",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 1.300 m, expected 1.300 +/- 0.065"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 3.700 m, expected 3.700 +/- 0.185"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 1.300 m, expected 1.300 +/- 0.065"
+    },
+    {
+     "name": "tri_budget",
+     "ok": true,
+     "detail": "12 tris, budget 1200"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 6.2530 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 8,
+    "faces": 6,
+    "tris": 12,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 6.2529996218681365
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "engine_nozzle_left",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 1.100 m, expected 1.100 +/- 0.055"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 0.700 m, expected 0.700 +/- 0.035"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 1.100 m, expected 1.100 +/- 0.055"
+    },
+    {
+     "name": "tri_budget",
+     "ok": true,
+     "detail": "12 tris, budget 600"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 0.8470 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 8,
+    "faces": 6,
+    "tris": 12,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 0.8470000222921368
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "vertical_fin_left",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 0.200 m, expected 0.200 +/- 0.010"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 2.000 m, expected 2.000 +/- 0.100"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 1.600 m, expected 1.600 +/- 0.080"
+    },
+    {
+     "name": "tri_budget",
+     "ok": true,
+     "detail": "12 tris, budget 300"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 0.6400 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 8,
+    "faces": 6,
+    "tris": 12,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 0.6400000190734864
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "wing_left",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 4.200 m, expected 4.200 +/- 0.210"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 3.600 m, expected 3.600 +/- 0.180"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 0.250 m, expected 0.250 +/- 0.013"
+    },
+    {
+     "name": "tri_budget",
+     "ok": true,
+     "detail": "12 tris, budget 500"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 3.7800 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 8,
+    "faces": 6,
+    "tris": 12,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 3.7799997282028235
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "wingtip_cannon_left",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 0.250 m, expected 0.250 +/- 0.013"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 1.600 m, expected 1.600 +/- 0.080"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 0.250 m, expected 0.250 +/- 0.013"
+    },
+    {
+     "name": "tri_budget",
+     "ok": true,
+     "detail": "12 tris, budget 400"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 0.1000 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 8,
+    "faces": 6,
+    "tris": 12,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 0.1000000014901161
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "missile_pylon_left",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 0.300 m, expected 0.300 +/- 0.015"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 2.200 m, expected 2.200 +/- 0.110"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 0.550 m, expected 0.550 +/- 0.028"
+    },
+    {
+     "name": "tri_budget",
+     "ok": true,
+     "detail": "12 tris, budget 600"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 0.3630 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 8,
+    "faces": 6,
+    "tris": 12,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 0.3630000301599511
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "chin_turret",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 0.700 m, expected 0.700 +/- 0.035"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 0.700 m, expected 0.700 +/- 0.035"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 0.500 m, expected 0.500 +/- 0.025"
+    },
+    {
+     "name": "tri_budget",
+     "ok": true,
+     "detail": "12 tris, budget 500"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 0.2450 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 8,
+    "faces": 6,
+    "tris": 12,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 0.24499999165534975
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "chin_guns",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 0.400 m, expected 0.400 +/- 0.020"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 1.200 m, expected 1.200 +/- 0.060"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 0.200 m, expected 0.200 +/- 0.010"
+    },
+    {
+     "name": "tri_budget",
+     "ok": true,
+     "detail": "12 tris, budget 400"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 0.0960 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 8,
+    "faces": 6,
+    "tris": 12,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 0.09600000667572037
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "pilot",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 0.600 m, expected 0.600 +/- 0.030"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 1.000 m, expected 1.000 +/- 0.050"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 0.700 m, expected 0.700 +/- 0.035"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 0.4200 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 8,
+    "faces": 6,
+    "tris": 12,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 0.4200000095367428
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "reactor",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 1.400 m, expected 1.400 +/- 0.070"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 2.000 m, expected 2.000 +/- 0.100"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 1.200 m, expected 1.200 +/- 0.060"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 3.3600 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 8,
+    "faces": 6,
+    "tris": 12,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 3.3600000762939426
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "ammo_bay",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 0.500 m, expected 0.500 +/- 0.025"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 0.800 m, expected 0.800 +/- 0.040"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 0.400 m, expected 0.400 +/- 0.020"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 0.1600 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 8,
+    "faces": 6,
+    "tris": 12,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 0.1600000047683716
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "engine_core_left",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 0.700 m, expected 0.700 +/- 0.035"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 2.400 m, expected 2.400 +/- 0.120"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 0.700 m, expected 0.700 +/- 0.035"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 1.1760 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 8,
+    "faces": 6,
+    "tris": 12,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 1.176000006675719
+   },
+   "seconds": 0.0
+  }
+ ],
+ "assembly": [
+  {
+   "name": "attached:fuselage_mid",
+   "ok": true,
+   "detail": "gap to fuselage_front is 0.000 m (allowed 0.02)"
+  },
+  {
+   "name": "attached:tail_section",
+   "ok": true,
+   "detail": "gap to fuselage_mid is 0.000 m (allowed 0.02)"
+  },
+  {
+   "name": "attached:canopy",
+   "ok": true,
+   "detail": "gap to fuselage_front is 0.000 m (allowed 0.02)"
+  },
+  {
+   "name": "attached:dorsal_spine",
+   "ok": true,
+   "detail": "gap to fuselage_mid is 0.000 m (allowed 0.02)"
+  },
+  {
+   "name": "attached:rcs_block",
+   "ok": true,
+   "detail": "gap to fuselage_mid is 0.000 m (allowed 0.02)"
+  },
+  {
+   "name": "attached:engine_left",
+   "ok": true,
+   "detail": "gap to fuselage_mid is 0.000 m (allowed 0.02)"
+  },
+  {
+   "name": "attached:engine_nozzle_left",
+   "ok": true,
+   "detail": "gap to engine_left is 0.000 m (allowed 0.02)"
+  },
+  {
+   "name": "attached:vertical_fin_left",
+   "ok": true,
+   "detail": "gap to engine_left is 0.000 m (allowed 0.02)"
+  },
+  {
+   "name": "attached:wing_left",
+   "ok": true,
+   "detail": "gap to fuselage_mid is 0.000 m (allowed 0.02)"
+  },
+  {
+   "name": "attached:wingtip_cannon_left",
+   "ok": true,
+   "detail": "gap to wing_left is 0.000 m (allowed 0.02)"
+  },
+  {
+   "name": "attached:missile_pylon_left",
+   "ok": true,
+   "detail": "gap to wing_left is 0.000 m (allowed 0.02)"
+  },
+  {
+   "name": "attached:chin_turret",
+   "ok": true,
+   "detail": "gap to fuselage_front is 0.000 m (allowed 0.02)"
+  },
+  {
+   "name": "attached:chin_guns",
+   "ok": true,
+   "detail": "gap to chin_turret is 0.000 m (allowed 0.02)"
+  },
+  {
+   "name": "component_inside:pilot",
+   "ok": true,
+   "detail": "enclosed"
+  },
+  {
+   "name": "component_inside:reactor",
+   "ok": true,
+   "detail": "enclosed"
+  },
+  {
+   "name": "component_inside:ammo_bay",
+   "ok": true,
+   "detail": "enclosed"
+  },
+  {
+   "name": "component_inside:engine_core_left",
+   "ok": true,
+   "detail": "enclosed"
+  },
+  {
+   "name": "asset_tri_budget",
+   "ok": true,
+   "detail": "276 tris, budget 15000"
+  }
+ ],
+ "assembly_stats": {
+  "tris_visual": 276
+ },
+ "engine": "BLENDER_WORKBENCH",
+ "legend": {
+  "fuselage_front": "red",
+  "fuselage_mid": "blue",
+  "tail_section": "yellow",
+  "canopy": "green",
+  "dorsal_spine": "magenta",
+  "rcs_block": "cyan",
+  "engine_left": "orange",
+  "engine_nozzle_left": "purple",
+  "vertical_fin_left": "lime",
+  "wing_left": "pink",
+  "wingtip_cannon_left": "brown",
+  "missile_pylon_left": "white",
+  "chin_turret": "navy",
+  "chin_guns": "olive"
+ }
+}

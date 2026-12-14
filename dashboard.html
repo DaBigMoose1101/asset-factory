@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Asset Factory</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #f4f3ef; --panel: #ffffff; --ink: #1d1f1c; --muted: #6b6e66; --line: #dcdbd4;
+    --pass: #3f8f4f; --fail: #c4473a; --work: #d99a1e; --stub: #b9bab2; --esc: #8a3fb8; --accent: #2f5d8a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #171816; --panel: #212320; --ink: #e9e8e2; --muted: #9a9c94; --line: #34362f; --stub: #55574f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: var(--bg); color: var(--ink); }
+  header { display: flex; align-items: baseline; gap: 16px; padding: 18px 24px 8px; }
+  h1 { font-size: 18px; margin: 0; letter-spacing: .02em; }
+  .sub { color: var(--muted); font-size: 12px; }
+  .board { display: grid; grid-template-columns: repeat(6, minmax(180px, 1fr)); gap: 10px; padding: 8px 24px; }
+  .col h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
+            margin: 6px 2px 8px; font-weight: 600; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px;
+          margin-bottom: 10px; cursor: pointer; transition: border-color .15s; }
+  .card:hover { border-color: var(--accent); }
+  .card.human { border-left: 4px solid var(--esc); }
+  .card .t { font-weight: 600; font-size: 13px; }
+  .card .m { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .card img { width: 100%; border-radius: 4px; margin-top: 8px; display: block; background: var(--bg); }
+  .chips { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 8px; }
+  .chip { font-size: 10px; padding: 1px 5px; border-radius: 3px; color: #fff; white-space: nowrap; }
+  .chip.claude, .chip.claude-fallback { outline: 2px solid var(--esc); outline-offset: -2px; }
+  .s-pass { background: var(--pass); } .s-fail, .s-error { background: var(--fail); }
+  .s-stub, .s-pending { background: var(--stub); color: var(--ink); }
+  .s-working, .s-rework { background: var(--work); }
+  .s-escalated { background: var(--esc); }
+  .live { margin: 8px 24px 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  .live h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
+             margin: 0; padding: 10px 12px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+  pre { margin: 0; padding: 12px; max-height: 300px; overflow: auto; font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace;
+        white-space: pre-wrap; }
+  .think { color: var(--muted); }
+  footer { color: var(--muted); font-size: 12px; padding: 0 24px 24px; }
+  dialog { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink);
+           width: min(1000px, 94vw); padding: 0; }
+  dialog .hd { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;
+               border-bottom: 1px solid var(--line); }
+  dialog .bd { padding: 16px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+  dialog img { width: 100%; border-radius: 6px; }
+  dialog a { color: var(--accent); }
+  dialog ul { padding-left: 18px; margin: 6px 0; }
+  button { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  td { border-bottom: 1px solid var(--line); padding: 3px 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Asset Factory</h1>
+  <span class="sub" id="updated">waiting for board.json</span>
+</header>
+<div class="board" id="board"></div>
+<section class="live">
+  <h2><span>Qwen worker, live (thinking, tool calls, results)</span><span id="livelabel"></span></h2>
+  <pre id="live">nothing yet</pre>
+</section>
+<footer id="totals"></footer>
+<dialog id="dlg">
+  <div class="hd"><strong id="dlgtitle"></strong><button onclick="dlg.close()">Close</button></div>
+  <div class="bd" id="dlgbody"></div>
+</dialog>
+<script>
+const STAGES = [
+  ["Plan (Opus)", ["plan", "blockout", "scaffold", "stubs"]],
+  ["Qwen: parts", ["build"]],
+  ["Qwen: assembly", ["assembly"]],
+  ["Verify (Claude)", ["checked", "prepped"]],
+  ["Your inbox", ["inbox"]],
+  ["Library", ["done"]],
+];
+let board = {jobs: {}};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+function chips(parts) {
+  return Object.entries(parts || {}).map(([id, p]) =>
+    `<span class="chip s-${esc(p.status)} ${esc(p.owner)}" title="${esc(id)}: ${esc(p.status)} / ${esc(p.owner)} / ${p.attempts ?? 0} calls">${esc(id)}</span>`).join("");
+}
+
+function card(j) {
+  const img = j.sheet ? j.sheet : (j.blockout ? `jobs/${j.id}/${j.blockout}` : "");
+  const human = j.needs_human || Object.values(j.parts || {}).some(p => p.status === "escalated");
+  const rv = j.verify ? ` · Claude: ${esc(j.verify)}` : "";
+  return `<div class="card ${human ? "human" : ""}" onclick="openJob('${esc(j.id)}')">
+    <div class="t">${esc(j.id)}</div>
+    <div class="m">${esc(j.category || "")}${j.tris ? " · " + j.tris + " tris" : ""}${rv}</div>
+    <div class="chips">${chips(j.parts)}</div>
+    ${img ? `<img src="${esc(img)}?t=${Date.now() / 10000 | 0}" alt="">` : ""}
+  </div>`;
+}
+
+function render() {
+  const jobs = Object.values(board.jobs || {}).sort((a, b) => a.id.localeCompare(b.id));
+  document.getElementById("board").innerHTML = STAGES.map(([title, keys]) =>
+    `<div class="col"><h2>${title}</h2>${jobs.filter(j => keys.includes(j.stage)).map(card).join("")}</div>`).join("");
+  document.getElementById("updated").textContent = board.updated ? "updated " + board.updated : "";
+}
+
+function openJob(id) {
+  const j = board.jobs[id];
+  document.getElementById("dlgtitle").textContent = id;
+  const base = `jobs/${id}/`;
+  const rows = Object.entries(j.parts || {}).map(([pid, p]) =>
+    `<tr><td>${esc(pid)}</td><td>${esc(p.status)}</td><td>${esc(p.owner)}</td><td>${p.attempts ?? 0}</td></tr>`).join("");
+  const img = j.sheet || (j.blockout ? base + j.blockout : "");
+  document.getElementById("dlgbody").innerHTML = `
+    <div>${img ? `<img src="${esc(img)}?t=${Date.now()}" alt="">` : "<p>No render yet.</p>"}</div>
+    <div>
+      <p>Stage <strong>${esc(j.stage)}</strong>${j.inbox ? ` · <a href="${esc(j.inbox)}/">inbox folder</a>` : ""}${j.library ? ` · in <a href="${esc(j.library)}/">${esc(j.library)}</a>` : ""}</p>
+      <table>${rows}</table>
+      <ul>
+        ${["brief.md", "spec.md", "blueprint.json", "build.py", "report.md", "verify.md", "parts/", "assembly/", "export/"]
+          .map(f => `<li><a href="${base + f}" target="_blank">${f}</a></li>`).join("")}
+      </ul>
+    </div>`;
+  document.getElementById("dlg").showModal();
+}
+
+async function poll() {
+  try {
+    const r = await fetch("board.json?t=" + Date.now());
+    if (r.ok) { board = await r.json(); render(); }
+  } catch (e) {}
+  try {
+    const r = await fetch("local/live.txt?t=" + Date.now());
+    if (r.ok) {
+      const txt = await r.text();
+      const head = txt.split("\n")[0].replace(/=/g, "").trim();
+      document.getElementById("livelabel").textContent = head;
+      const body = txt.split("\n").slice(1).join("\n").slice(-6000);
+      const el = document.getElementById("live");
+      const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 20;
+      el.innerHTML = esc(body).replace(/\[thinking\]([\s\S]*?)(?=\[answer\]|$)/g, '<span class="think">[thinking]$1</span>');
+      if (atBottom) el.scrollTop = el.scrollHeight;
+    }
+  } catch (e) {}
+  try {
+    const r = await fetch("local/usage.jsonl?t=" + Date.now());
+    if (r.ok) {
+      const rows = (await r.text()).trim().split("\n").filter(Boolean).map(l => JSON.parse(l));
+      const parts = rows.filter(x => x.role === "worker" && x.kind === "part");
+      const ok = parts.filter(x => x.outcome === "pass").length;
+      const fb = rows.filter(x => x.role === "claude").length;
+      const mins = rows.reduce((a, x) => a + (x.seconds || 0), 0) / 60;
+      document.getElementById("totals").textContent =
+        `Qwen part sessions ${parts.length} · finished ${ok} · handed to Claude ${fb} · ${mins.toFixed(1)} min of local work`;
+    }
+  } catch (e) {}
+}
+poll();
+setInterval(poll, 2000);
+</script>
+</body>
+</html>

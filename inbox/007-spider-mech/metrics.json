@@ -1,0 +1,299 @@
+{
+  "asset": "spider_mech",
+  "groups": {
+    "body": {
+      "tris": 3440,
+      "dims_m": [
+        1.27,
+        4.093,
+        1.425
+      ],
+      "pivot": [
+        0,
+        0,
+        1.1
+      ],
+      "materials": [
+        "frame_dark",
+        "armor_tan",
+        "sensor_red"
+      ]
+    },
+    "turret": {
+      "tris": 408,
+      "dims_m": [
+        0.7,
+        0.7,
+        0.24
+      ],
+      "pivot": [
+        0,
+        0.35,
+        1.59
+      ],
+      "materials": [
+        "frame_dark"
+      ]
+    },
+    "gun": {
+      "tris": 1474,
+      "dims_m": [
+        0.8,
+        3.95,
+        0.74
+      ],
+      "pivot": [
+        0,
+        0.35,
+        2.05
+      ],
+      "materials": [
+        "gun_grey",
+        "frame_dark"
+      ]
+    },
+    "upper_leg_front_l": {
+      "tris": 1192,
+      "dims_m": [
+        1.134,
+        1.001,
+        1.172
+      ],
+      "pivot": [
+        0.55,
+        -0.72,
+        1.1
+      ],
+      "materials": [
+        "frame_dark",
+        "armor_tan"
+      ]
+    },
+    "upper_leg_front_r": {
+      "tris": 1192,
+      "dims_m": [
+        1.134,
+        1.001,
+        1.172
+      ],
+      "pivot": [
+        -0.55,
+        -0.72,
+        1.1
+      ],
+      "materials": [
+        "frame_dark",
+        "armor_tan"
+      ]
+    },
+    "lower_leg_front_l": {
+      "tris": 1332,
+      "dims_m": [
+        1.257,
+        1.1,
+        1.905
+      ],
+      "pivot": [
+        1.3926,
+        -1.4271,
+        2.0
+      ],
+      "materials": [
+        "frame_dark",
+        "armor_tan"
+      ]
+    },
+    "lower_leg_front_r": {
+      "tris": 1332,
+      "dims_m": [
+        1.257,
+        1.1,
+        1.905
+      ],
+      "pivot": [
+        -1.3926,
+        -1.4271,
+        2.0
+      ],
+      "materials": [
+        "frame_dark",
+        "armor_tan"
+      ]
+    },
+    "foot_front_l": {
+      "tris": 792,
+      "dims_m": [
+        0.454,
+        0.446,
+        0.38
+      ],
+      "pivot": [
+        2.3885,
+        -2.2627,
+        0.29
+      ],
+      "materials": [
+        "frame_dark"
+      ]
+    },
+    "foot_front_r": {
+      "tris": 792,
+      "dims_m": [
+        0.454,
+        0.446,
+        0.38
+      ],
+      "pivot": [
+        -2.3885,
+        -2.2627,
+        0.29
+      ],
+      "materials": [
+        "frame_dark"
+      ]
+    },
+    "upper_leg_rear_l": {
+      "tris": 1192,
+      "dims_m": [
+        1.134,
+        1.001,
+        1.172
+      ],
+      "pivot": [
+        0.55,
+        0.72,
+        1.1
+      ],
+      "materials": [
+        "frame_dark",
+        "armor_tan"
+      ]
+    },
+    "upper_leg_rear_r": {
+      "tris": 1192,
+      "dims_m": [
+        1.134,
+        1.001,
+        1.172
+      ],
+      "pivot": [
+        -0.55,
+        0.72,
+        1.1
+      ],
+      "materials": [
+        "frame_dark",
+        "armor_tan"
+      ]
+    },
+    "lower_leg_rear_l": {
+      "tris": 1332,
+      "dims_m": [
+        1.257,
+        1.1,
+        1.905
+      ],
+      "pivot": [
+        1.3926,
+        1.4271,
+        2.0
+      ],
+      "materials": [
+        "frame_dark",
+        "armor_tan"
+      ]
+    },
+    "lower_leg_rear_r": {
+      "tris": 1332,
+      "dims_m": [
+        1.257,
+        1.1,
+        1.905
+      ],
+      "pivot": [
+        -1.3926,
+        1.4271,
+        2.0
+      ],
+      "materials": [
+        "frame_dark",
+        "armor_tan"
+      ]
+    },
+    "foot_rear_l": {
+      "tris": 792,
+      "dims_m": [
+        0.454,
+        0.446,
+        0.38
+      ],
+      "pivot": [
+        2.3885,
+        2.2627,
+        0.29
+      ],
+      "materials": [
+        "frame_dark"
+      ]
+    },
+    "foot_rear_r": {
+      "tris": 792,
+      "dims_m": [
+        0.454,
+        0.446,
+        0.38
+      ],
+      "pivot": [
+        -2.3885,
+        2.2627,
+        0.29
+      ],
+      "materials": [
+        "frame_dark"
+      ]
+    }
+  },
+  "lod_tris": {
+    "LOD0": 18586,
+    "LOD1": 9292,
+    "LOD2": 4642
+  },
+  "collision_hulls": 15,
+  "sockets": [
+    "SOCKET_muzzle",
+    "SOCKET_coax_muzzle",
+    "SOCKET_sight",
+    "SOCKET_sensor_eye"
+  ],
+  "components": [
+    "CMP_spider_mech_cockpit",
+    "CMP_spider_mech_power_unit",
+    "CMP_spider_mech_ammo_store"
+  ],
+  "files": {
+    "fbx": {
+      "path": "SM_spider_mech.fbx",
+      "kb": 785.7
+    },
+    "components_fbx": {
+      "path": "CMP_spider_mech.fbx",
+      "kb": 19.2
+    },
+    "lod1_fbx": {
+      "path": "SM_spider_mech_LOD1.fbx",
+      "kb": 399.6
+    },
+    "lod2_fbx": {
+      "path": "SM_spider_mech_LOD2.fbx",
+      "kb": 244.4
+    },
+    "glb": {
+      "path": "spider_mech.glb",
+      "kb": 736.6
+    },
+    "blend": {
+      "path": "spider_mech.blend",
+      "kb": 466.5
+    }
+  }
+}

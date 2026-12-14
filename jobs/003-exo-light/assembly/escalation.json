@@ -1,0 +1,8 @@
+{
+ "outcome": "stalled",
+ "summary": "no tool call (length)",
+ "steps": 3,
+ "tokens_in": 64654,
+ "tokens_out": 36334,
+ "seconds": 864.5
+}

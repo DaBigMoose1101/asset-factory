@@ -1,0 +1,1012 @@
+{
+ "jobs": {
+  "001-lt-scout": {
+   "id": "001-lt-scout",
+   "asset": "lt_scout",
+   "category": "ground_vehicle",
+   "stage": "inbox",
+   "needs_human": true,
+   "updated": "2026-11-17 20:27:15",
+   "parts": {
+    "hull_lower": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 2
+    },
+    "hull_upper": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "track_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "turret": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "gun_mantlet": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "gun_barrel": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "commander_hatch": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "engine": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "ammo_rack": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "driver_seat": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    }
+   },
+   "blockout": "blockout/blockout_parts.png",
+   "assembly": "pass",
+   "sheet": "jobs/001-lt-scout/sheet.png",
+   "tris": 1744,
+   "inbox": "inbox/001-lt-scout",
+   "verify": "# verify 001-lt-scout"
+  },
+  "lt_scout_rework": {
+   "id": "lt_scout_rework",
+   "stage": "inbox",
+   "needs_human": true,
+   "updated": "2026-11-17 23:15:26",
+   "parts": {
+    "hull_lower": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "hull_upper": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "engine_grille": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "exhaust_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "tow_hook": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "side_skirt_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "headlight_left": {
+     "status": "pass",
+     "owner": "claude-fallback",
+     "attempts": 1
+    },
+    "toolbox_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "driver_hatch": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "track_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 2
+    },
+    "road_wheel_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "drive_sprocket_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "idler_wheel_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "turret": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "commander_cupola": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "gunner_sight": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "smoke_launcher_left": {
+     "status": "pass",
+     "owner": "claude-fallback",
+     "attempts": 1
+    },
+    "stowage_bin": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "antenna": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "gun_mantlet": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "gun_barrel": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "engine": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "ammo_rack": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "driver_seat": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "crew_commander": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "crew_gunner": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    }
+   },
+   "asset": "lt_scout",
+   "category": "ground_vehicle",
+   "blockout": "blockout/blockout_parts.png",
+   "assembly": "pass",
+   "sheet": "jobs/lt_scout_rework/sheet.png",
+   "tris": 11360,
+   "inbox": "inbox/lt_scout_rework",
+   "verify": "# verify lt_scout_rework"
+  },
+  "002-mbt-heavy": {
+   "id": "002-mbt-heavy",
+   "asset": "mbt_heavy",
+   "category": "ground_vehicle",
+   "stage": "inbox",
+   "needs_human": true,
+   "updated": "2026-11-18 05:38:20",
+   "parts": {
+    "hull_lower": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "hull_upper": {
+     "status": "pass",
+     "owner": "claude-fallback",
+     "attempts": 1
+    },
+    "engine_grille": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "rear_exhaust": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "tow_hook": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "headlight_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "driver_hatch": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "side_skirt_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "toolbox_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "track_left": {
+     "status": "pass",
+     "owner": "claude-fallback",
+     "attempts": 1
+    },
+    "road_wheel_left": {
+     "status": "pass",
+     "owner": "claude-fallback",
+     "attempts": 1
+    },
+    "drive_sprocket_left": {
+     "status": "pass",
+     "owner": "claude-fallback",
+     "attempts": 1
+    },
+    "idler_wheel_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "turret_body": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "turret_cheek_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "turret_bustle": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "commander_cupola": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "commander_sight": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "gunner_sight": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 2
+    },
+    "loader_hatch": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "roof_mg": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "smoke_launcher_left": {
+     "status": "pass",
+     "owner": "claude-fallback",
+     "attempts": 1
+    },
+    "stowage_box_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "sensor_mast": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "antenna": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "gun_mantlet": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "gun_barrel": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "engine": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "fuel_tank_left": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "driver_seat": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "ammo_rack": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "crew_gunner": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "crew_commander": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "crew_loader": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    }
+   },
+   "blockout": "blockout/blockout_parts.png",
+   "sheet": "jobs/002-mbt-heavy/sheet.png",
+   "tris": 13469,
+   "inbox": "inbox/002-mbt-heavy",
+   "verify": "# verify 002-mbt-heavy"
+  },
+  "003-exo-light": {
+   "id": "003-exo-light",
+   "asset": "exo_light",
+   "category": "mech",
+   "stage": "checked",
+   "needs_human": true,
+   "updated": "2026-12-01 20:31:24",
+   "parts": {
+    "pelvis_block": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 2
+    },
+    "hip_joint_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "thigh_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "knee_joint_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "shin_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "ankle_joint_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "metatarsal_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "foot_left": {
+     "status": "pass",
+     "owner": "claude-fallback",
+     "attempts": 1
+    },
+    "torso_frame": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "power_pack": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "cockpit_cage": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "seat": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "pilot": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "control_bar": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "sensor_head": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "shoulder_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "upper_arm_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "elbow_joint_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "forearm_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "hand_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "launcher_mount": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "launcher_pod": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "power_cell": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "launcher_ammo": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    }
+   },
+   "blockout": "blockout/blockout_parts.png",
+   "assembly": "stalled",
+   "sheet": "jobs/003-exo-light/sheet.png",
+   "tris": 7930,
+   "inbox": "inbox/003-exo-light",
+   "verify": "# verify 003-exo-light"
+  },
+  "004-ar-standard": {
+   "id": "004-ar-standard",
+   "asset": "ar_standard",
+   "category": "small_arms",
+   "stage": "inbox",
+   "needs_human": true,
+   "updated": "2026-11-18 05:37:13",
+   "parts": {
+    "receiver_body": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "handguard": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "barrel": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "top_rail": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "front_sight": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "rear_sight": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "pistol_grip": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "trigger_guard": {
+     "status": "pass",
+     "owner": "claude-fallback",
+     "attempts": 1
+    },
+    "magazine": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "mag_well": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "charging_handle": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "butt_pad": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    }
+   },
+   "blockout": "blockout/blockout_parts.png",
+   "assembly": "stalled",
+   "sheet": "jobs/004-ar-standard/sheet.png",
+   "tris": 2892,
+   "inbox": "inbox/004-ar-standard",
+   "verify": "# verify 004-ar-standard"
+  },
+  "005-fighter-light": {
+   "id": "005-fighter-light",
+   "asset": "fighter_light",
+   "category": "spaceship",
+   "stage": "checked",
+   "needs_human": true,
+   "updated": "2026-12-01 20:31:23",
+   "parts": {
+    "fuselage_front": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "fuselage_mid": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "tail_section": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "canopy": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "dorsal_spine": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "rcs_block": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "engine_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "engine_nozzle_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "vertical_fin_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "wing_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "wingtip_cannon_left": {
+     "status": "pass",
+     "owner": "claude-fallback",
+     "attempts": 1
+    },
+    "missile_pylon_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "chin_turret": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "chin_guns": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "pilot": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "reactor": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "ammo_bay": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "engine_core_left": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    }
+   },
+   "blockout": "blockout/blockout_parts.png",
+   "sheet": "jobs/005-fighter-light/sheet.png",
+   "tris": 5488,
+   "inbox": "inbox/005-fighter-light",
+   "verify": "# verify 005-fighter-light"
+  },
+  "006-railgun": {
+   "id": "006-railgun",
+   "asset": "railgun",
+   "category": "small_arms",
+   "stage": "inbox",
+   "needs_human": true,
+   "updated": "2026-11-18 05:38:22",
+   "parts": {
+    "receiver_block": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "rail_assembly": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "muzzle_block": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "capacitor_bank": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "top_rail": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "scope_mount": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "scope": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "stock": {
+     "status": "pass",
+     "owner": "claude-fallback",
+     "attempts": 1
+    },
+    "butt_pad": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "pistol_grip": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "trigger_guard": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "magazine": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "mag_well": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "power_cell": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    }
+   },
+   "blockout": "blockout/blockout_parts.png",
+   "sheet": "jobs/006-railgun/sheet.png",
+   "tris": 3130,
+   "inbox": "inbox/006-railgun",
+   "verify": "# verify 006-railgun"
+  },
+  "007-spider-mech": {
+   "id": "007-spider-mech",
+   "asset": "spider_mech",
+   "category": "mech",
+   "stage": "inbox",
+   "needs_human": true,
+   "updated": "2026-12-01 22:11:50",
+   "parts": {
+    "chassis_frame": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "carapace": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "sensor_face": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "sensor_eye": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "rear_deck": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "front_blade_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "turret_ring": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "receiver": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "ammo_box": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "gun_barrel": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "coax_gun": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "gun_sight": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 2
+    },
+    "hip_joint_front_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "upper_leg_front_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "knee_joint_front_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "lower_leg_front_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "foot_front_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "hip_joint_rear_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "upper_leg_rear_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "knee_joint_rear_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "lower_leg_rear_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "foot_rear_left": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 1
+    },
+    "cockpit": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "power_unit": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    },
+    "ammo_store": {
+     "status": "pass",
+     "owner": "auto",
+     "attempts": 0
+    }
+   },
+   "blockout": "blockout/blockout_parts.png",
+   "assembly": "pass",
+   "tris": 18586,
+   "inbox": "inbox/007-spider-mech",
+   "verify": "PASS",
+   "sheet": "jobs/007-spider-mech/sheet.png"
+  },
+  "kittest": {
+   "id": "kittest",
+   "parts": {
+    "fuselage": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 0
+    },
+    "dome": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 0
+    },
+    "pod": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 0
+    },
+    "blade": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 0
+    }
+   },
+   "asset": "kittest",
+   "category": "prop",
+   "stage": "checked",
+   "updated": "2026-12-01 20:31:16",
+   "sheet": "../../../../tmp/claude-1000/-home-porter-assets-asset-factory/4762b9f8-db6c-4fe7-a09c-5eb5c64f6d69/scratchpad/kittest/sheet.png",
+   "tris": 1754
+  },
+  "spidertest": {
+   "id": "spidertest",
+   "parts": {
+    "carapace": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 0
+    },
+    "blade": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 0
+    },
+    "upper_leg": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 0
+    },
+    "lower_leg": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 0
+    },
+    "foot": {
+     "status": "pass",
+     "owner": "qwen",
+     "attempts": 0
+    }
+   },
+   "asset": "spidertest",
+   "category": "prop",
+   "stage": "checked",
+   "updated": "2026-12-01 20:33:01",
+   "sheet": "../../../../tmp/claude-1000/-home-porter-assets-asset-factory/4762b9f8-db6c-4fe7-a09c-5eb5c64f6d69/scratchpad/spidertest/sheet.png",
+   "tris": 4556
+  }
+ },
+ "updated": "2026-12-01 22:11:50"
+}

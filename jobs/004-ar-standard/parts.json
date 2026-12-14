@@ -1,0 +1,74 @@
+{
+ "receiver_body": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "d4ee01386c",
+  "attempts": 1
+ },
+ "handguard": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "2a14dfcc0f",
+  "attempts": 1
+ },
+ "barrel": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "fe636d6d26",
+  "attempts": 1
+ },
+ "top_rail": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "cd30e45bf9",
+  "attempts": 1
+ },
+ "front_sight": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "670981ea41",
+  "attempts": 1
+ },
+ "rear_sight": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "374e07ef7f",
+  "attempts": 1
+ },
+ "pistol_grip": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "40c47757a4",
+  "attempts": 1
+ },
+ "trigger_guard": {
+  "owner": "claude-fallback",
+  "status": "pass",
+  "hash": "f59cdeec77",
+  "attempts": 1
+ },
+ "magazine": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "7dac514f6f",
+  "attempts": 1
+ },
+ "mag_well": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "80f531d8c6",
+  "attempts": 1
+ },
+ "charging_handle": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "bd1f0f7593",
+  "attempts": 1
+ },
+ "butt_pad": {
+  "owner": "qwen",
+  "status": "pass",
+  "hash": "f6a96d6941",
+  "attempts": 1
+ }
+}

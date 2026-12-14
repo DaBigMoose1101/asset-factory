@@ -1,0 +1,948 @@
+{
+ "asset": "spider_mech",
+ "category": "mech",
+ "style": "grounded near-future military hardware: sand-tan armour over dark frame and gun metal, slender insect legs, mid-high poly detail",
+ "desc": "Four-legged spider walker about 2.4 m tall: a low rounded armoured crew body 2.3 m long with a dark sensor face and red eye, two ram blades under the nose, a turret on top carrying a long cannon with a coaxial gun, a box magazine on the right and a sight head, and four long two-segment legs splayed 40 deg to the front and rear with knees at 2 m and clawed round feet 2.4 m out.",
+ "units": "m",
+ "forward": "-Y",
+ "ground": true,
+ "budget": {
+  "tris_lod0": 20000
+ },
+ "materials": {
+  "armor_tan": {
+   "color": [
+    0.55,
+    0.47,
+    0.33
+   ],
+   "metallic": 0.15,
+   "roughness": 0.6
+  },
+  "frame_dark": {
+   "color": [
+    0.05,
+    0.05,
+    0.055
+   ],
+   "metallic": 0.7,
+   "roughness": 0.45
+  },
+  "gun_grey": {
+   "color": [
+    0.11,
+    0.12,
+    0.13
+   ],
+   "metallic": 0.6,
+   "roughness": 0.5
+  },
+  "sensor_red": {
+   "color": [
+    0.8,
+    0.02,
+    0.01
+   ],
+   "metallic": 0.0,
+   "roughness": 0.2
+  },
+  "hitbox": {
+   "color": [
+    1.0,
+    0.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "roughness": 1.0
+  }
+ },
+ "groups": {
+  "body": {
+   "pivot": [
+    0,
+    0,
+    1.1
+   ]
+  },
+  "turret": {
+   "pivot": [
+    0,
+    0.35,
+    1.59
+   ],
+   "parent": "body"
+  },
+  "gun": {
+   "pivot": [
+    0,
+    0.35,
+    2.05
+   ],
+   "parent": "turret"
+  },
+  "upper_leg_front_l": {
+   "pivot": [
+    0.55,
+    -0.72,
+    1.1
+   ],
+   "parent": "body"
+  },
+  "lower_leg_front_l": {
+   "pivot": [
+    1.3926,
+    -1.4271,
+    2.0
+   ],
+   "parent": "upper_leg_front_l"
+  },
+  "foot_front_l": {
+   "pivot": [
+    2.3885,
+    -2.2627,
+    0.29
+   ],
+   "parent": "lower_leg_front_l"
+  },
+  "upper_leg_front_r": {
+   "pivot": [
+    -0.55,
+    -0.72,
+    1.1
+   ],
+   "parent": "body"
+  },
+  "lower_leg_front_r": {
+   "pivot": [
+    -1.3926,
+    -1.4271,
+    2.0
+   ],
+   "parent": "upper_leg_front_r"
+  },
+  "foot_front_r": {
+   "pivot": [
+    -2.3885,
+    -2.2627,
+    0.29
+   ],
+   "parent": "lower_leg_front_r"
+  },
+  "upper_leg_rear_l": {
+   "pivot": [
+    0.55,
+    0.72,
+    1.1
+   ],
+   "parent": "body"
+  },
+  "lower_leg_rear_l": {
+   "pivot": [
+    1.3926,
+    1.4271,
+    2.0
+   ],
+   "parent": "upper_leg_rear_l"
+  },
+  "foot_rear_l": {
+   "pivot": [
+    2.3885,
+    2.2627,
+    0.29
+   ],
+   "parent": "lower_leg_rear_l"
+  },
+  "upper_leg_rear_r": {
+   "pivot": [
+    -0.55,
+    0.72,
+    1.1
+   ],
+   "parent": "body"
+  },
+  "lower_leg_rear_r": {
+   "pivot": [
+    -1.3926,
+    1.4271,
+    2.0
+   ],
+   "parent": "upper_leg_rear_r"
+  },
+  "foot_rear_r": {
+   "pivot": [
+    -2.3885,
+    2.2627,
+    0.29
+   ],
+   "parent": "lower_leg_rear_r"
+  }
+ },
+ "sockets": [
+  {
+   "name": "muzzle",
+   "group": "gun",
+   "location": [
+    0,
+    -2.8,
+    2.05
+   ]
+  },
+  {
+   "name": "coax_muzzle",
+   "group": "gun",
+   "location": [
+    0.16,
+    -1.45,
+    1.92
+   ]
+  },
+  {
+   "name": "sight",
+   "group": "gun",
+   "location": [
+    0.14,
+    0.17,
+    2.36
+   ]
+  },
+  {
+   "name": "sensor_eye",
+   "group": "body",
+   "location": [
+    0.16,
+    -1.19,
+    0.97
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "chassis_frame",
+   "group": "body",
+   "material": "frame_dark",
+   "size": [
+    1.0,
+    2.16,
+    0.4
+   ],
+   "location": [
+    0,
+    0.1,
+    0.9
+   ],
+   "max_tris": 600,
+   "desc": "Belly chassis under the armour shell: long frame block, wider at the top than the bottom, a flat skid plate underneath, four hip mount blocks on its side faces.",
+   "features": [
+    "w, l, h = bp[\"size\"]",
+    "body = K.profile(name, points=[(-w / 2, h / 2), (w / 2, h / 2), (w / 2 - 0.12, -h / 2 + 0.08), (-w / 2 + 0.12, -h / 2 + 0.08)], depth=l, axis=\"Y\")   (points are (x, z): a trapezoid, full width at the top)",
+    "K.bevel_edges(body, 0.02, segments=2)",
+    "skid = K.box(name, (w - 0.34, l - 0.3, 0.08), bevel=0.01); K.move(skid, z=-h / 2 + 0.04)   (bottom at -h/2)",
+    "hip mounts: for (sx, y) in ((1, -0.82), (1, 0.62), (-1, -0.82), (-1, 0.62)): m = K.box(name, (0.1, 0.32, 0.26), bevel=0.01); K.move(m, x=sx * (w / 2 - 0.05), y=y, z=h / 2 - 0.13)",
+    "side rails: for sx in (1, -1): rail = K.box(name, (0.03, l - 0.5, 0.05)); K.move(rail, x=sx * (w / 2 - 0.1), z=-0.02)",
+    "return K.join(name, [body, skid, mounts..., rails...])   (no booleans in this part)"
+   ],
+   "owner": "qwen"
+  },
+  {
+   "id": "carapace",
+   "group": "body",
+   "material": "armor_tan",
+   "size": [
+    1.3,
+    2.28,
+    0.6
+   ],
+   "location": [
+    0,
+    0.16,
+    1.35
+   ],
+   "max_tris": 1800,
+   "attach_to": "chassis_frame",
+   "desc": "Upper armour shell over the crew cockpit (long enough for a seated human), one smooth curved form: a beetle-like carapace, low and narrow at the front (-Y), full and rounded through the middle, falling away to the rear, with a flat-ish belly; two raised armour bands wrap across it, a centre spine and a rounded hatch on top.",
+   "features": [
+    "w, l, h = bp[\"size\"]; hl, hh = l / 2, h / 2",
+    "def sec(width: float, height: float) -> list: return K.outline_superellipse(width, height, n=2.6, segments=32, cy=-hh + height / 2, n_bottom=6)   (bottom of every section on z = -h/2)",
+    "shell = K.loft(name, [(-hl, sec(0.7, 0.25)), (-hl + 0.24, sec(1.0, 0.42)), (-hl + 0.66, sec(1.2, 0.55)), (0.0, sec(w - 0.04, h - 0.03)), (0.54, sec(w - 0.06, h - 0.04)), (hl - 0.18, sec(1.1, 0.42)), (hl, sec(0.9, 0.3))], axis=\"Y\", smooth=3)",
+    "bands: for (y, bw, bh) in ((-hl + 0.66, 1.2, 0.55), (0.54, w - 0.06, h - 0.04)): o = K.outline_superellipse(bw + 0.03, bh + 0.03, n=2.6, segments=32, cy=-hh + (bh + 0.03) / 2, n_bottom=6); band = K.loft(name, [(y - 0.03, o), (y + 0.03, o)], axis=\"Y\", smooth=1)",
+    "spine = K.box(name, (0.14, 1.08, 0.05), bevel=0.01); K.move(spine, y=0.12, z=hh - 0.025)   (top at +h/2)",
+    "hatch = K.profile(name, K.outline_rounded_rect(0.4, 0.35, 0.06), 0.04, axis=\"Z\"); K.move(hatch, y=-0.36, z=hh - 0.06)",
+    "return K.join(name, [shell, band1, band2, spine, hatch])   (no booleans, no bevels: the loft is already smooth)"
+   ],
+   "owner": "qwen"
+  },
+  {
+   "id": "sensor_face",
+   "group": "body",
+   "material": "frame_dark",
+   "size": [
+    0.7,
+    0.3,
+    0.4
+   ],
+   "location": [
+    0,
+    -1.03,
+    0.95
+   ],
+   "max_tris": 500,
+   "attach_to": "chassis_frame",
+   "desc": "Dark sensor face under the shell's nose: a block whose front (-Y) face leans back toward the top, three horizontal grille slats on the front, and a round sensor socket ring on the left of the front face.",
+   "features": [
+    "w, l, h = bp[\"size\"]",
+    "block = K.profile(name, points=[(-l / 2 + 0.04, -h / 2), (-l / 2 + 0.1, h / 2), (l / 2, h / 2), (l / 2, -h / 2)], depth=w, axis=\"X\")   (points are (y, z))",
+    "K.bevel_edges(block, 0.015, segments=2)",
+    "front face y at height z: yf(z) = -l / 2 + 0.04 + 0.06 * (z + h / 2) / h",
+    "slats: for z in (-0.13, -0.08, -0.03): s = K.box(name, (0.3, 0.04, 0.025)); K.move(s, x=-0.1, y=yf(z) - 0.01, z=z)",
+    "socket = K.tube(name, radius_outer=0.07, radius_inner=0.05, depth=0.06, segments=16, axis=\"Y\"); K.move(socket, x=0.16, y=-l / 2 + 0.03, z=0.02)   (front at -l/2)",
+    "return K.join(name, [block, slats..., socket])"
+   ],
+   "owner": "qwen"
+  },
+  {
+   "id": "sensor_eye",
+   "group": "body",
+   "material": "sensor_red",
+   "size": [
+    0.1,
+    0.06,
+    0.1
+   ],
+   "location": [
+    0.16,
+    -1.16,
+    0.97
+   ],
+   "max_tris": 300,
+   "attach_to": "sensor_face",
+   "desc": "Red optical lens sitting in the sensor socket: short cylinder along Y with a flattened dome on its front (-Y).",
+   "features": [
+    "w, l, h = bp[\"size\"]; r = w / 2",
+    "barrel = K.cylinder(name, radius=r, depth=l * 0.6, segments=16, axis=\"Y\"); K.move(barrel, y=l * 0.2)   (back at +l/2)",
+    "dome = K.sphere(name, radius=r * 0.8, segments=16, rings=8); K.scale(dome, y=0.5); K.move(dome, y=-l / 2 + r * 0.4)   (front at -l/2)",
+    "return K.join(name, [barrel, dome])"
+   ],
+   "owner": "qwen"
+  },
+  {
+   "id": "rear_deck",
+   "group": "body",
+   "material": "frame_dark",
+   "size": [
+    0.8,
+    0.35,
+    0.45
+   ],
+   "location": [
+    0,
+    1.34,
+    1.15
+   ],
+   "max_tris": 600,
+   "attach_to": "carapace",
+   "desc": "Power-pack housing at the back of the body: bevelled box, a row of seven vertical cooling fins on its back (+Y) face, two short exhaust pipes on top.",
+   "features": [
+    "w, l, h = bp[\"size\"]",
+    "body = K.box(name, (w, l - 0.04, h - 0.1), bevel=0.02); K.move(body, y=-0.02, z=-0.05)   (bottom at -h/2)",
+    "fins = K.box(name, (0.02, 0.04, h - 0.25)); K.array(fins, 7, (0.07, 0, 0)); K.move(fins, x=-0.21, y=l / 2 - 0.02, z=-0.05)   (back at +l/2)",
+    "exhausts: for x in (-0.2, 0.2): p = K.cylinder(name, radius=0.04, depth=0.12, segments=12, axis=\"Z\"); K.move(p, x=x, y=0.05, z=h / 2 - 0.06)   (top at +h/2)",
+    "return K.join(name, [body, fins, pipes...])"
+   ],
+   "owner": "qwen"
+  },
+  {
+   "id": "front_blade_left",
+   "group": "body",
+   "material": "frame_dark",
+   "size": [
+    0.1,
+    1.7,
+    0.55
+   ],
+   "location": [
+    0.38,
+    -1.73,
+    0.5
+   ],
+   "rotation": [
+    0,
+    0,
+    6
+   ],
+   "mirror_x": true,
+   "max_tris": 500,
+   "attach_to": "chassis_frame",
+   "desc": "Long forward ram blade under the nose, a flat plate seen from the side with a curved outline: sharp point at the front (-Y), a swept curving top edge with a step, a thicker mounting block at the rear (+Y) end with three bolts on each side.",
+   "features": [
+    "w, l, h = bp[\"size\"]; hl, hh = l / 2, h / 2",
+    "pts = K.outline_smooth([(-hl, -hh + 0.1, True), (-hl + 0.6, hh - 0.15), (-0.1, hh - 0.15), (0.05, hh), (hl, hh, True), (hl, -hh, True), (-0.2, -hh)], subdivisions=4)   ((y, z) points; True keeps the tip and rear corners sharp)",
+    "plate = K.profile(name, pts, w * 0.5, axis=\"X\")",
+    "mount = K.box(name, (w - 0.02, 0.4, 0.3), bevel=0.01); K.move(mount, y=hl - 0.2, z=hh - 0.15)",
+    "bolts: for sx in (1, -1), for y in (hl - 0.32, hl - 0.2, hl - 0.08): b = K.cylinder(name, radius=0.02, depth=0.03, segments=8, axis=\"X\"); K.move(b, x=sx * (w / 2 - 0.015), y=y, z=hh - 0.15)",
+    "return K.join(name, [plate, mount, bolts...])"
+   ],
+   "owner": "qwen"
+  },
+  {
+   "id": "turret_ring",
+   "group": "turret",
+   "material": "frame_dark",
+   "size": [
+    0.7,
+    0.7,
+    0.24
+   ],
+   "location": [
+    0,
+    0.35,
+    1.71
+   ],
+   "max_tris": 500,
+   "attach_to": "carapace",
+   "desc": "Turret race on top of the shell: wide flat drum, a narrower raised collar on top, eight bolts around the top of the drum.",
+   "features": [
+    "w, l, h = bp[\"size\"]",
+    "base = K.cylinder(name, radius=w / 2, depth=h * 0.55, segments=24, axis=\"Z\"); K.move(base, z=-h / 2 + h * 0.275)   (bottom at -h/2)",
+    "collar = K.cylinder(name, radius=w / 2 - 0.08, depth=h * 0.5, segments=24, axis=\"Z\"); K.move(collar, z=h / 2 - h * 0.25)   (top at +h/2)",
+    "bolt = K.cylinder(name, radius=0.018, depth=0.03, segments=8, axis=\"Z\"); bolts = K.ring_array(bolt, 8, radius=w / 2 - 0.04, axis=\"Z\"); K.move(bolts, z=-h / 2 + h * 0.55 + 0.01)",
+    "return K.join(name, [base, collar, bolts])"
+   ],
+   "owner": "qwen"
+  },
+  {
+   "id": "receiver",
+   "group": "gun",
+   "material": "gun_grey",
+   "size": [
+    0.5,
+    1.2,
+    0.54
+   ],
+   "location": [
+    0,
+    0.55,
+    2.05
+   ],
+   "max_tris": 900,
+   "attach_to": "turret_ring",
+   "desc": "Cannon receiver / breech housing: long bevelled box, a stepped-down narrower nose at the front (-Y) where the barrel enters, trunnion bosses through both sides, a raised breech cover with a hinge bar on top, a recoil buffer block under the rear.",
+   "features": [
+    "w, l, h = bp[\"size\"]",
+    "body = K.box(name, (w - 0.08, l - 0.25, h - 0.12), bevel=0.02); K.move(body, y=0.125, z=-0.02)",
+    "nose = K.box(name, (w - 0.16, 0.25, h - 0.24), bevel=0.015); K.move(nose, y=-l / 2 + 0.125)   (front at -l/2)",
+    "trunnion = K.cylinder(name, radius=0.09, depth=w, segments=16, axis=\"X\"); K.move(trunnion, y=-0.2)   (full width; the gun pivot)",
+    "cover = K.box(name, (w - 0.16, 0.6, 0.08), bevel=0.01); K.move(cover, y=0.2, z=h / 2 - 0.04)   (top at +h/2)",
+    "hinge = K.cylinder(name, radius=0.025, depth=w - 0.14, segments=10, axis=\"X\"); K.move(hinge, y=0.52, z=h / 2 - 0.05)",
+    "buffer = K.box(name, (w - 0.2, 0.4, 0.08)); K.move(buffer, y=l / 2 - 0.3, z=-h / 2 + 0.04)   (bottom at -h/2)",
+    "return K.join(name, [body, nose, trunnion, cover, hinge, buffer])"
+   ],
+   "owner": "qwen"
+  },
+  {
+   "id": "ammo_box",
+   "group": "gun",
+   "material": "gun_grey",
+   "size": [
+    0.3,
+    0.8,
+    0.7
+   ],
+   "location": [
+    -0.4,
+    0.7,
+    2.03
+   ],
+   "max_tris": 700,
+   "attach_to": "receiver",
+   "desc": "Box magazine on the right side of the receiver: tall bevelled box, four horizontal stiffening ribs on its outer (-X) face, a feed chute on its inner (+X) face, a carry handle on top, a latch block on the front (-Y).",
+   "features": [
+    "w, l, h = bp[\"size\"]",
+    "body = K.box(name, (w - 0.08, l - 0.04, h - 0.04), bevel=0.015); K.move(body, z=-0.02)   (bottom at -h/2)",
+    "ribs: for z in (-0.2, -0.07, 0.06, 0.19): r = K.box(name, (0.04, l - 0.12, 0.03)); K.move(r, x=-w / 2 + 0.02, z=z)   (outer face at -w/2)",
+    "chute = K.box(name, (0.04, 0.3, 0.2)); K.move(chute, x=w / 2 - 0.02, y=-0.1, z=0.1)   (inner face at +w/2)",
+    "handle: posts for y in (-0.135, 0.135): K.box(name, (0.04, 0.03, 0.04)) moved to (0, y, h / 2 - 0.04); bar = K.box(name, (0.04, 0.3, 0.03)); K.move(bar, z=h / 2 - 0.015)   (top at +h/2)",
+    "latch = K.box(name, (0.1, 0.04, 0.12)); K.move(latch, y=-l / 2 + 0.02, z=0.1)   (front at -l/2)",
+    "return K.join(name, [body, ribs..., chute, posts..., bar, latch])"
+   ],
+   "owner": "qwen"
+  },
+  {
+   "id": "gun_barrel",
+   "group": "gun",
+   "material": "gun_grey",
+   "size": [
+    0.2,
+    2.8,
+    0.2
+   ],
+   "location": [
+    0,
+    -1.4,
+    2.05
+   ],
+   "max_tris": 900,
+   "attach_to": "receiver",
+   "desc": "Long cannon barrel along Y, muzzle toward -Y: thick breech sleeve at the rear (+Y), a short taper, a long thinner tube, a mid-barrel collar, a muzzle brake with two flanges at the front.",
+   "features": [
+    "w, l, h = bp[\"size\"]; hl = l / 2",
+    "sleeve = K.cylinder(name, radius=0.085, depth=0.8, segments=20, axis=\"Y\"); K.move(sleeve, y=hl - 0.4)   (rear at +l/2)",
+    "taper = K.cone(name, radius_bottom=0.065, radius_top=0.085, depth=0.12, segments=20, axis=\"Y\"); K.move(taper, y=hl - 0.86)   (thin end toward -Y)",
+    "tube = K.cylinder(name, radius=0.065, depth=l - 1.0, segments=20, axis=\"Y\"); K.move(tube, y=-0.3)   (runs from -l/2 + 0.2 to l/2 - 0.8)",
+    "collar = K.cylinder(name, radius=0.08, depth=0.08, segments=20, axis=\"Y\"); K.move(collar, y=-0.4)",
+    "brake = K.cylinder(name, radius=0.09, depth=0.3, segments=20, axis=\"Y\"); K.move(brake, y=-hl + 0.15)   (front at -l/2)",
+    "flanges: for y in (-hl + 0.015, -hl + 0.2): f = K.cylinder(name, radius=w / 2, depth=0.03, segments=20, axis=\"Y\"); K.move(f, y=y)",
+    "return K.join(name, [sleeve, taper, tube, collar, brake, flanges...])   (overlapping closed shells, no booleans)"
+   ],
+   "owner": "qwen"
+  },
+  {
+   "id": "coax_gun",
+   "group": "gun",
+   "material": "gun_grey",
+   "size": [
+    0.1,
+    1.5,
+    0.1
+   ],
+   "location": [
+    0.16,
+    -0.7,
+    1.92
+   ],
+   "max_tris": 300,
+   "attach_to": "receiver",
+   "desc": "Coaxial machine gun on the left of the cannon: square receiver block at the rear (+Y), a cooling jacket, a thin barrel forward, a small flash hider at the muzzle (-Y).",
+   "features": [
+    "w, l, h = bp[\"size\"]",
+    "block = K.box(name, (w, 0.35, h), bevel=0.008); K.move(block, y=l / 2 - 0.175)   (rear at +l/2)",
+    "jacket = K.cylinder(name, radius=0.035, depth=0.5, segments=12, axis=\"Y\"); K.move(jacket, y=l / 2 - 0.6)",
+    "barrel = K.cylinder(name, radius=0.018, depth=l - 0.4, segments=10, axis=\"Y\"); K.move(barrel, y=-0.2)   (from -l/2 to l/2 - 0.4)",
+    "hider = K.cylinder(name, radius=0.025, depth=0.08, segments=10, axis=\"Y\"); K.move(hider, y=-l / 2 + 0.04)   (front at -l/2)",
+    "return K.join(name, [block, jacket, barrel, hider])"
+   ],
+   "owner": "qwen"
+  },
+  {
+   "id": "gun_sight",
+   "group": "gun",
+   "material": "frame_dark",
+   "size": [
+    0.14,
+    0.3,
+    0.18
+   ],
+   "location": [
+    0.14,
+    0.32,
+    2.33
+   ],
+   "max_tris": 300,
+   "attach_to": "receiver",
+   "desc": "Gunner's sight head on top of the receiver: armoured box with a chamfered top front (-Y) edge, a visor hood over the front, thin protective wings on both sides.",
+   "features": [
+    "w, l, h = bp[\"size\"]",
+    "head = K.profile(name, points=[(-l / 2, -h / 2), (-l / 2, h / 2 - 0.06), (-l / 2 + 0.08, h / 2 - 0.02), (l / 2, h / 2 - 0.02), (l / 2, -h / 2)], depth=w - 0.02, axis=\"X\")   (points are (y, z))",
+    "K.bevel_edges(head, 0.008, segments=1)",
+    "hood = K.box(name, (w - 0.02, 0.12, 0.02)); K.move(hood, y=-l / 2 + 0.1, z=h / 2 - 0.01)   (top at +h/2)",
+    "wings: for sx in (1, -1): wg = K.box(name, (0.01, l * 0.5, h * 0.6)); K.move(wg, x=sx * (w / 2 - 0.005), y=-l / 4)",
+    "return K.join(name, [head, hood, wings...])"
+   ],
+   "owner": "qwen"
+  },
+  {
+   "id": "hip_joint_front_left",
+   "group": "upper_leg_front_l",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.36,
+    0.34,
+    0.34
+   ],
+   "location": [
+    0.55,
+    -0.72,
+    1.1
+   ],
+   "rotation": [
+    0,
+    0,
+    50.0
+   ],
+   "mirror_x": true,
+   "max_tris": 450,
+   "attach_to": "chassis_frame",
+   "desc": "Hip joint of the front (-Y) leg: a hinge drum along X (the blueprint turns it so X is the leg's hinge axis) sitting on a yaw turntable, with end caps and a bolt ring on the +X cap.",
+   "features": [
+    "w, l, h = bp[\"size\"]",
+    "turntable = K.cylinder(name, radius=l / 2, depth=0.1, segments=20, axis=\"Z\"); K.move(turntable, z=-h / 2 + 0.05)   (bottom at -h/2)",
+    "drum = K.cylinder(name, radius=0.13, depth=w - 0.04, segments=20, axis=\"X\"); K.move(drum, z=0.04)   (top at +h/2)",
+    "caps: for sx in (1, -1): c = K.cylinder(name, radius=0.09, depth=0.02, segments=16, axis=\"X\"); K.move(c, x=sx * (w / 2 - 0.01), z=0.04)",
+    "bolt = K.cylinder(name, radius=0.012, depth=0.02, segments=6, axis=\"X\"); bolts = K.ring_array(bolt, 6, radius=0.06, axis=\"X\"); K.move(bolts, x=w / 2 - 0.01, z=0.04)",
+    "return K.join(name, [turntable, drum, caps..., bolts])"
+   ]
+  },
+  {
+   "id": "upper_leg_front_left",
+   "group": "upper_leg_front_l",
+   "owner": "qwen",
+   "material": "armor_tan",
+   "size": [
+    0.22,
+    0.26,
+    1.5
+   ],
+   "location": [
+    0.9713,
+    -1.0735,
+    1.55
+   ],
+   "rotation": [
+    50.71,
+    0,
+    50.0
+   ],
+   "mirror_x": true,
+   "max_tris": 900,
+   "attach_to": "hip_joint_front_left",
+   "desc": "Upper leg (femur) of the front (-Y) leg, built upright along Z; the blueprint tilts it so +Z rises outward to the knee. One smooth bone-like armoured form: rounded-square sections, swelling just above the hip end and tapering to the knee (+Z); a raised ridge follows the +Y face (the top once placed); a hydraulic cylinder and rod run along the -Y face.",
+   "features": [
+    "w, l, h = bp[\"size\"]; hh = h / 2",
+    "stations (z, width, depth): st = [(-hh, 0.7 * w, 0.7 * l), (-hh + 0.2, w, l - 0.04), (-0.2, 0.95 * w, l - 0.04), (hh - 0.3, 0.75 * w, 0.8 * l), (hh, 0.6 * w, 0.65 * l)]",
+    "body = K.loft(name, [(z, K.outline_superellipse(sw, sd, n=3, segments=20)) for z, sw, sd in st], axis=\"Z\", smooth=3)   (outline points are (x, y))",
+    "ridge = K.loft(name, [(z, K.outline_ellipse(0.04, 0.04, 8, cy=sd / 2 - 0.005)) for z, sw, sd in st], axis=\"Z\", smooth=3)   (follows the +Y surface)",
+    "yr = -0.65 * l / 2 - 0.01; cyl = K.cylinder(name, radius=0.03, depth=0.4, segments=12, axis=\"Z\"); K.move(cyl, y=yr, z=-hh + 0.4); rod = K.cylinder(name, radius=0.016, depth=h - 0.7, segments=10, axis=\"Z\"); K.move(rod, y=yr, z=0.15)",
+    "return K.join(name, [body, ridge, cyl, rod])   (no booleans, no bevels)"
+   ]
+  },
+  {
+   "id": "knee_joint_front_left",
+   "group": "lower_leg_front_l",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.36,
+    0.28,
+    0.3
+   ],
+   "location": [
+    1.3926,
+    -1.4271,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    50.0
+   ],
+   "mirror_x": true,
+   "max_tris": 400,
+   "attach_to": "upper_leg_front_left",
+   "desc": "Knee hinge of the front (-Y) leg along X: fat drum, raised end caps, a bolt ring on the +X cap, a knuckle plate across the top.",
+   "features": [
+    "w, l, h = bp[\"size\"]; r = l / 2",
+    "drum = K.cylinder(name, radius=r, depth=w - 0.06, segments=20, axis=\"X\")   (y extent = l)",
+    "caps: for sx in (1, -1): c = K.cylinder(name, radius=r - 0.03, depth=0.03, segments=20, axis=\"X\"); K.move(c, x=sx * (w / 2 - 0.015))   (x extent = w)",
+    "bolt = K.cylinder(name, radius=0.012, depth=0.02, segments=6, axis=\"X\"); bolts = K.ring_array(bolt, 6, radius=0.06, axis=\"X\"); K.move(bolts, x=w / 2 - 0.01)",
+    "knuckle = K.box(name, (w - 0.1, l * 0.7, 0.05), bevel=0.01); K.move(knuckle, z=h / 2 - 0.025)   (top at +h/2; the drum alone is only l tall)",
+    "skid = K.box(name, (w - 0.16, l * 0.5, 0.03)); K.move(skid, z=-h / 2 + 0.015)   (bottom at -h/2)",
+    "return K.join(name, [drum, caps..., bolts, knuckle, skid])"
+   ]
+  },
+  {
+   "id": "lower_leg_front_left",
+   "group": "lower_leg_front_l",
+   "owner": "qwen",
+   "material": "armor_tan",
+   "size": [
+    0.2,
+    0.24,
+    2.2
+   ],
+   "location": [
+    1.8906,
+    -1.8449,
+    1.15
+   ],
+   "rotation": [
+    37.41,
+    0,
+    -130.0
+   ],
+   "mirror_x": true,
+   "max_tris": 1000,
+   "attach_to": "knee_joint_front_left",
+   "desc": "Lower leg (tibia) of the front (-Y) leg, built upright along Z; the blueprint tilts it so +Z rises inward to the knee and -Z reaches down to the foot. One long smooth blade-like armoured form: thin at the ankle (-Z), swelling to its widest 0.6 m below the knee end, narrowing again at the knee; a raised ridge follows the +Y face (the outer top once placed), a rod along the -Y side, an ankle collar.",
+   "features": [
+    "w, l, h = bp[\"size\"]; hh = h / 2",
+    "stations (z, width, depth): st = [(-hh, 0.35 * w, 0.4 * l), (-hh + 0.4, 0.5 * w, 0.6 * l), (-0.1, 0.8 * w, 0.85 * l), (hh - 0.6, w, l), (hh - 0.2, 0.85 * w, 0.85 * l), (hh, 0.6 * w, 0.6 * l)]",
+    "body = K.loft(name, [(z, K.outline_superellipse(sw, sd, n=3, segments=20)) for z, sw, sd in st], axis=\"Z\", smooth=3)   (outline points are (x, y))",
+    "ridge = K.loft(name, [(z, K.outline_ellipse(0.035, 0.035, 8, cy=sd / 2 - 0.015)) for z, sw, sd in st[1:]], axis=\"Z\", smooth=3)   (follows the +Y surface, stays inside +l/2)",
+    "rod = K.cylinder(name, radius=0.018, depth=h - 0.8, segments=10, axis=\"Z\"); K.move(rod, y=-0.3 * l, z=0.1)",
+    "collar = K.cylinder(name, radius=0.05, depth=0.1, segments=16, axis=\"Z\"); K.move(collar, z=-hh + 0.05)   (bottom at -h/2)",
+    "return K.join(name, [body, ridge, rod, collar])   (no booleans, no bevels)"
+   ]
+  },
+  {
+   "id": "foot_front_left",
+   "group": "foot_front_l",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.38,
+    0.46,
+    0.38
+   ],
+   "location": [
+    2.3885,
+    -2.2627,
+    0.19
+   ],
+   "rotation": [
+    0,
+    0,
+    50.0
+   ],
+   "mirror_x": true,
+   "max_tris": 850,
+   "attach_to": "lower_leg_front_left",
+   "desc": "Foot of the front (-Y) leg: a turned, domed ground pad (round in plan, rounded rim, low dome on top), an ankle hinge drum along X held by two cheek plates, a curved hooked claw at the front (-Y, which points outward once placed) and two small spurs at the back.",
+   "features": [
+    "w, l, h = bp[\"size\"]; hh = h / 2; r = w / 2",
+    "pad = K.revolve(name, [(0, -hh), (r - 0.02, -hh), (r, -hh + 0.03), (r, -hh + 0.07), (r - 0.05, -hh + 0.12), (0.08, -hh + 0.15), (0, -hh + 0.15)], segments=24, axis=\"Z\")   ((radius, z) profile; bottom on -h/2 = ground)",
+    "ankle = K.cylinder(name, radius=0.09, depth=0.3, segments=16, axis=\"X\"); K.move(ankle, z=hh - 0.09)   (top at +h/2)",
+    "cheeks: for sx in (1, -1): c = K.box(name, (0.04, 0.2, 0.24), bevel=0.008); K.move(c, x=sx * (r - 0.02), z=hh - 0.17)",
+    "claw = K.profile(name, K.outline_smooth([(-l / 2, -hh, True), (-l / 2 + 0.06, -hh + 0.18), (-0.08, -hh + 0.2, True), (-0.08, -hh + 0.06, True)], 4), 0.08, axis=\"X\")   ((y, z) points: hooked tip on the ground at -l/2)",
+    "spurs: for sx in (1, -1): s = K.box(name, (0.05, 0.1, 0.06), bevel=0.01); K.move(s, x=sx * 0.1, y=l / 2 - 0.05, z=-hh + 0.05)   (back at +l/2)",
+    "return K.join(name, [pad, ankle, cheeks..., claw, spurs...])"
+   ]
+  },
+  {
+   "id": "hip_joint_rear_left",
+   "group": "upper_leg_rear_l",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.36,
+    0.34,
+    0.34
+   ],
+   "location": [
+    0.55,
+    0.72,
+    1.1
+   ],
+   "rotation": [
+    0,
+    0,
+    130.0
+   ],
+   "mirror_x": true,
+   "max_tris": 450,
+   "attach_to": "chassis_frame",
+   "desc": "Hip joint of the rear (+Y) leg: a hinge drum along X (the blueprint turns it so X is the leg's hinge axis) sitting on a yaw turntable, with end caps and a bolt ring on the +X cap.",
+   "features": [
+    "w, l, h = bp[\"size\"]",
+    "turntable = K.cylinder(name, radius=l / 2, depth=0.1, segments=20, axis=\"Z\"); K.move(turntable, z=-h / 2 + 0.05)   (bottom at -h/2)",
+    "drum = K.cylinder(name, radius=0.13, depth=w - 0.04, segments=20, axis=\"X\"); K.move(drum, z=0.04)   (top at +h/2)",
+    "caps: for sx in (1, -1): c = K.cylinder(name, radius=0.09, depth=0.02, segments=16, axis=\"X\"); K.move(c, x=sx * (w / 2 - 0.01), z=0.04)",
+    "bolt = K.cylinder(name, radius=0.012, depth=0.02, segments=6, axis=\"X\"); bolts = K.ring_array(bolt, 6, radius=0.06, axis=\"X\"); K.move(bolts, x=w / 2 - 0.01, z=0.04)",
+    "return K.join(name, [turntable, drum, caps..., bolts])"
+   ],
+   "same_as": "hip_joint_front_left"
+  },
+  {
+   "id": "upper_leg_rear_left",
+   "group": "upper_leg_rear_l",
+   "owner": "qwen",
+   "material": "armor_tan",
+   "size": [
+    0.22,
+    0.26,
+    1.5
+   ],
+   "location": [
+    0.9713,
+    1.0735,
+    1.55
+   ],
+   "rotation": [
+    50.71,
+    0,
+    130.0
+   ],
+   "mirror_x": true,
+   "max_tris": 900,
+   "attach_to": "hip_joint_rear_left",
+   "desc": "Upper leg (femur) of the rear (+Y) leg, built upright along Z; the blueprint tilts it so +Z rises outward to the knee. One smooth bone-like armoured form: rounded-square sections, swelling just above the hip end and tapering to the knee (+Z); a raised ridge follows the +Y face (the top once placed); a hydraulic cylinder and rod run along the -Y face.",
+   "features": [
+    "w, l, h = bp[\"size\"]; hh = h / 2",
+    "stations (z, width, depth): st = [(-hh, 0.7 * w, 0.7 * l), (-hh + 0.2, w, l - 0.04), (-0.2, 0.95 * w, l - 0.04), (hh - 0.3, 0.75 * w, 0.8 * l), (hh, 0.6 * w, 0.65 * l)]",
+    "body = K.loft(name, [(z, K.outline_superellipse(sw, sd, n=3, segments=20)) for z, sw, sd in st], axis=\"Z\", smooth=3)   (outline points are (x, y))",
+    "ridge = K.loft(name, [(z, K.outline_ellipse(0.04, 0.04, 8, cy=sd / 2 - 0.005)) for z, sw, sd in st], axis=\"Z\", smooth=3)   (follows the +Y surface)",
+    "yr = -0.65 * l / 2 - 0.01; cyl = K.cylinder(name, radius=0.03, depth=0.4, segments=12, axis=\"Z\"); K.move(cyl, y=yr, z=-hh + 0.4); rod = K.cylinder(name, radius=0.016, depth=h - 0.7, segments=10, axis=\"Z\"); K.move(rod, y=yr, z=0.15)",
+    "return K.join(name, [body, ridge, cyl, rod])   (no booleans, no bevels)"
+   ],
+   "same_as": "upper_leg_front_left"
+  },
+  {
+   "id": "knee_joint_rear_left",
+   "group": "lower_leg_rear_l",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.36,
+    0.28,
+    0.3
+   ],
+   "location": [
+    1.3926,
+    1.4271,
+    2.0
+   ],
+   "rotation": [
+    0,
+    0,
+    130.0
+   ],
+   "mirror_x": true,
+   "max_tris": 400,
+   "attach_to": "upper_leg_rear_left",
+   "desc": "Knee hinge of the rear (+Y) leg along X: fat drum, raised end caps, a bolt ring on the +X cap, a knuckle plate across the top.",
+   "features": [
+    "w, l, h = bp[\"size\"]; r = l / 2",
+    "drum = K.cylinder(name, radius=r, depth=w - 0.06, segments=20, axis=\"X\")   (y extent = l)",
+    "caps: for sx in (1, -1): c = K.cylinder(name, radius=r - 0.03, depth=0.03, segments=20, axis=\"X\"); K.move(c, x=sx * (w / 2 - 0.015))   (x extent = w)",
+    "bolt = K.cylinder(name, radius=0.012, depth=0.02, segments=6, axis=\"X\"); bolts = K.ring_array(bolt, 6, radius=0.06, axis=\"X\"); K.move(bolts, x=w / 2 - 0.01)",
+    "knuckle = K.box(name, (w - 0.1, l * 0.7, 0.05), bevel=0.01); K.move(knuckle, z=h / 2 - 0.025)   (top at +h/2; the drum alone is only l tall)",
+    "skid = K.box(name, (w - 0.16, l * 0.5, 0.03)); K.move(skid, z=-h / 2 + 0.015)   (bottom at -h/2)",
+    "return K.join(name, [drum, caps..., bolts, knuckle, skid])"
+   ],
+   "same_as": "knee_joint_front_left"
+  },
+  {
+   "id": "lower_leg_rear_left",
+   "group": "lower_leg_rear_l",
+   "owner": "qwen",
+   "material": "armor_tan",
+   "size": [
+    0.2,
+    0.24,
+    2.2
+   ],
+   "location": [
+    1.8906,
+    1.8449,
+    1.15
+   ],
+   "rotation": [
+    37.41,
+    0,
+    -50.0
+   ],
+   "mirror_x": true,
+   "max_tris": 1000,
+   "attach_to": "knee_joint_rear_left",
+   "desc": "Lower leg (tibia) of the rear (+Y) leg, built upright along Z; the blueprint tilts it so +Z rises inward to the knee and -Z reaches down to the foot. One long smooth blade-like armoured form: thin at the ankle (-Z), swelling to its widest 0.6 m below the knee end, narrowing again at the knee; a raised ridge follows the +Y face (the outer top once placed), a rod along the -Y side, an ankle collar.",
+   "features": [
+    "w, l, h = bp[\"size\"]; hh = h / 2",
+    "stations (z, width, depth): st = [(-hh, 0.35 * w, 0.4 * l), (-hh + 0.4, 0.5 * w, 0.6 * l), (-0.1, 0.8 * w, 0.85 * l), (hh - 0.6, w, l), (hh - 0.2, 0.85 * w, 0.85 * l), (hh, 0.6 * w, 0.6 * l)]",
+    "body = K.loft(name, [(z, K.outline_superellipse(sw, sd, n=3, segments=20)) for z, sw, sd in st], axis=\"Z\", smooth=3)   (outline points are (x, y))",
+    "ridge = K.loft(name, [(z, K.outline_ellipse(0.035, 0.035, 8, cy=sd / 2 - 0.015)) for z, sw, sd in st[1:]], axis=\"Z\", smooth=3)   (follows the +Y surface, stays inside +l/2)",
+    "rod = K.cylinder(name, radius=0.018, depth=h - 0.8, segments=10, axis=\"Z\"); K.move(rod, y=-0.3 * l, z=0.1)",
+    "collar = K.cylinder(name, radius=0.05, depth=0.1, segments=16, axis=\"Z\"); K.move(collar, z=-hh + 0.05)   (bottom at -h/2)",
+    "return K.join(name, [body, ridge, rod, collar])   (no booleans, no bevels)"
+   ],
+   "same_as": "lower_leg_front_left"
+  },
+  {
+   "id": "foot_rear_left",
+   "group": "foot_rear_l",
+   "owner": "qwen",
+   "material": "frame_dark",
+   "size": [
+    0.38,
+    0.46,
+    0.38
+   ],
+   "location": [
+    2.3885,
+    2.2627,
+    0.19
+   ],
+   "rotation": [
+    0,
+    0,
+    130.0
+   ],
+   "mirror_x": true,
+   "max_tris": 850,
+   "attach_to": "lower_leg_rear_left",
+   "desc": "Foot of the rear (+Y) leg: a turned, domed ground pad (round in plan, rounded rim, low dome on top), an ankle hinge drum along X held by two cheek plates, a curved hooked claw at the front (-Y, which points outward once placed) and two small spurs at the back.",
+   "features": [
+    "w, l, h = bp[\"size\"]; hh = h / 2; r = w / 2",
+    "pad = K.revolve(name, [(0, -hh), (r - 0.02, -hh), (r, -hh + 0.03), (r, -hh + 0.07), (r - 0.05, -hh + 0.12), (0.08, -hh + 0.15), (0, -hh + 0.15)], segments=24, axis=\"Z\")   ((radius, z) profile; bottom on -h/2 = ground)",
+    "ankle = K.cylinder(name, radius=0.09, depth=0.3, segments=16, axis=\"X\"); K.move(ankle, z=hh - 0.09)   (top at +h/2)",
+    "cheeks: for sx in (1, -1): c = K.box(name, (0.04, 0.2, 0.24), bevel=0.008); K.move(c, x=sx * (r - 0.02), z=hh - 0.17)",
+    "claw = K.profile(name, K.outline_smooth([(-l / 2, -hh, True), (-l / 2 + 0.06, -hh + 0.18), (-0.08, -hh + 0.2, True), (-0.08, -hh + 0.06, True)], 4), 0.08, axis=\"X\")   ((y, z) points: hooked tip on the ground at -l/2)",
+    "spurs: for sx in (1, -1): s = K.box(name, (0.05, 0.1, 0.06), bevel=0.01); K.move(s, x=sx * 0.1, y=l / 2 - 0.05, z=-hh + 0.05)   (back at +l/2)",
+    "return K.join(name, [pad, ankle, cheeks..., claw, spurs...])"
+   ],
+   "same_as": "foot_front_left"
+  },
+  {
+   "id": "cockpit",
+   "group": "body",
+   "role": "component",
+   "owner": "auto",
+   "shape": "box",
+   "material": "hitbox",
+   "size": [
+    0.6,
+    1.1,
+    0.32
+   ],
+   "location": [
+    0,
+    -0.14,
+    1.26
+   ]
+  },
+  {
+   "id": "power_unit",
+   "group": "body",
+   "role": "component",
+   "owner": "auto",
+   "shape": "box",
+   "material": "hitbox",
+   "size": [
+    0.5,
+    0.48,
+    0.25
+   ],
+   "location": [
+    0,
+    0.88,
+    1.2
+   ]
+  },
+  {
+   "id": "ammo_store",
+   "group": "gun",
+   "role": "component",
+   "owner": "auto",
+   "shape": "box",
+   "material": "hitbox",
+   "size": [
+    0.15,
+    0.6,
+    0.5
+   ],
+   "location": [
+    -0.4,
+    0.7,
+    2.0
+   ]
+  }
+ ]
+}

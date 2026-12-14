@@ -1,0 +1,71 @@
+{
+ "mode": "parts",
+ "blender": "5.3.0",
+ "parts": [
+  {
+   "id": "fuselage_front",
+   "status": "pass",
+   "error": "",
+   "checks": [
+    {
+     "name": "size_x",
+     "ok": true,
+     "detail": "got 1.800 m, expected 1.800 +/- 0.090"
+    },
+    {
+     "name": "size_y",
+     "ok": true,
+     "detail": "got 5.500 m, expected 5.500 +/- 0.275"
+    },
+    {
+     "name": "size_z",
+     "ok": true,
+     "detail": "got 1.500 m, expected 1.500 +/- 0.075"
+    },
+    {
+     "name": "tri_budget",
+     "ok": true,
+     "detail": "272 tris, budget 900"
+    },
+    {
+     "name": "closed_manifold",
+     "ok": true,
+     "detail": "0 non-manifold, 0 open edges"
+    },
+    {
+     "name": "normals_outward",
+     "ok": true,
+     "detail": "signed volume 9.5415 m3 (negative means inside-out)"
+    },
+    {
+     "name": "no_loose_geometry",
+     "ok": true,
+     "detail": "0 loose verts, 0 loose edges"
+    },
+    {
+     "name": "no_degenerate_faces",
+     "ok": true,
+     "detail": "0 zero-area faces"
+    },
+    {
+     "name": "has_material",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "stats": {
+    "verts": 138,
+    "faces": 129,
+    "tris": 272,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "degenerate_faces": 0,
+    "closed": true,
+    "volume": 9.541483564521846
+   },
+   "seconds": 0.02
+  }
+ ]
+}
