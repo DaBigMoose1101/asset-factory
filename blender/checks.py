@@ -102,7 +102,39 @@ def part_checks(ob, part, defaults):
                       f"{st['degenerate_faces']} zero-area faces"))
     has_mat = any(m is not None for m in ob.data.materials)
     out.append(_check("has_material", has_mat, "no material assigned" if not has_mat else ""))
+    if part.get("tier") == "final":
+        out += final_checks(ob, defaults, st)
     return out, st
+
+
+def final_checks(ob, defaults, st):
+    """Extra checks for game meshes: micro edges and sliver faces break welding, baking and LODs.
+
+    A sliver is a face narrower than `sliver_width_m` (area / longest edge), the debris boolean cuts
+    leave behind. Long thin faces of a dense cylinder are fine: they are millimetres wide."""
+    min_edge = defaults.get("min_edge_m", 0.0005)
+    min_width = defaults.get("sliver_width_m", 0.0003)
+    max_frac = defaults.get("max_bad_fraction", 0.01)
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    edges = len(bm.edges) or 1
+    micro = sum(1 for e in bm.edges if e.calc_length() < min_edge)
+    slivers = 0
+    for f in bm.faces:
+        longest = max(e.calc_length() for e in f.edges)
+        if longest > min_edge and f.calc_area() / longest < min_width:
+            slivers += 1
+    n = len(bm.faces) or 1
+    bm.free()
+    st["micro_edges"] = micro
+    st["sliver_faces"] = slivers
+    return [
+        _check("no_micro_edges", micro / edges <= max_frac,
+               f"{micro} of {edges} edges shorter than {min_edge * 1000:.1f} mm (allowed {max_frac:.0%})"),
+        _check("few_sliver_faces", slivers / n <= max_frac,
+               f"{slivers} of {n} faces narrower than {min_width * 1000:.1f} mm (allowed {max_frac:.0%}); "
+               "usually from boolean cuts through dense geometry: cut fewer, simpler cutters"),
+    ]
 
 
 def assembly_checks(placed, blueprint, defaults):
@@ -145,7 +177,8 @@ def assembly_checks(placed, blueprint, defaults):
                                   if outside else "enclosed"))
 
     total = sum(mesh_stats(o)["tris"] for p, o in visual)
-    budget = blueprint.get("budget", {}).get("tris_lod0")
+    key = "tris_final" if defaults.get("tier") == "final" else "tris_lod0"
+    budget = blueprint.get("budget", {}).get(key)
     if budget:
         out.append(_check("asset_tri_budget", total <= budget, f"{total} tris, budget {budget}"))
     return out, {"tris_visual": total}

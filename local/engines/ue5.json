@@ -1,0 +1,90 @@
+{
+ "label": "Unreal Engine 5",
+ "mesh_format": "fbx",
+ "fbx": {
+  "apply_unit_scale": true,
+  "apply_scale_options": "FBX_SCALE_UNITS",
+  "mesh_smooth_type": "FACE",
+  "add_leaf_bones": false,
+  "axis_forward": "-Z",
+  "axis_up": "Y",
+  "use_mesh_modifiers": true,
+  "use_tspace": true,
+  "primary_bone_axis": "Y",
+  "secondary_bone_axis": "X"
+ },
+ "naming": {
+  "static_mesh": "SM_{asset}",
+  "skeletal_mesh": "SK_{asset}",
+  "texture": "T_{asset}_{set}_{map}",
+  "material": "M_{asset}_{material}",
+  "lod": "{mesh}_LOD{n}"
+ },
+ "collision": {
+  "style": "ucx",
+  "name": "UCX_{mesh}_{n:02d}"
+ },
+ "sockets": {
+  "style": "prefix",
+  "name": "SOCKET_{name}"
+ },
+ "lods": {
+  "style": "files",
+  "ratios": [
+   1.0,
+   0.5,
+   0.25
+  ]
+ },
+ "lightmap_uv": true,
+ "normal_map": "directx",
+ "textures": {
+  "format": "png",
+  "max_size": 4096,
+  "maps": {
+   "BaseColor": {
+    "R": "base_r",
+    "G": "base_g",
+    "B": "base_b"
+   },
+   "Normal": {
+    "R": "normal_x",
+    "G": "normal_y",
+    "B": "normal_z"
+   },
+   "ORM": {
+    "R": "ao",
+    "G": "roughness",
+    "B": "metallic"
+   },
+   "Emissive": {
+    "R": "emit_r",
+    "G": "emit_g",
+    "B": "emit_b",
+    "optional": true
+   }
+  }
+ },
+ "layout": {
+  "meshes": "Meshes",
+  "textures": "Textures",
+  "materials": "Materials",
+  "extras": "Data"
+ },
+ "tiers": {
+  "nanite": {
+   "lods": {
+    "style": "none"
+   }
+  }
+ },
+ "import_notes": [
+  "Import the Meshes/ FBX files as Static Mesh (Skeletal Mesh for SK_ files). Turn off Combine Meshes to get one mesh per group, keep Import Normals and Tangents.",
+  "Collision comes from the UCX_ meshes and sockets from the SOCKET_ empties automatically.",
+  "Import Textures/: T_*_Normal as Normalmap compression (DirectX green, no flip needed); T_*_ORM with sRGB off (Masks compression); T_*_BaseColor and T_*_Emissive with sRGB on.",
+  "Material: BaseColor -> Base Color, ORM.R -> Ambient Occlusion, ORM.G -> Roughness, ORM.B -> Metallic, Normal -> Normal, Emissive -> Emissive Color.",
+  "LOD files: open the mesh, LOD Settings -> Import LOD Level 1/2 from the matching _LOD1/_LOD2 file. With tier nanite there are no LOD files: enable Nanite on import.",
+  "Lightmaps use UV channel 1 (already authored); set Light Map Coordinate Index = 1."
+ ],
+ "engine": "ue5"
+}

@@ -98,8 +98,9 @@ def _cycles_part_materials(objs, colors):
     return saved
 
 
-def contact_sheet(objs, out_path, color_mode="materials", colors=None, size=512, engines=None):
-    """Render four views of objs into one 2x2 PNG at out_path. Returns the engine used."""
+def contact_sheet(objs, out_path, color_mode="materials", colors=None, size=512, engines=None, samples=None):
+    """Render four views of objs into one 2x2 PNG at out_path. Returns the engine used.
+    samples: Cycles samples with denoising (textured review sheets); default 8, no denoising."""
     scene = bpy.context.scene
     colors = colors or {}
     for o in objs:
@@ -135,6 +136,9 @@ def contact_sheet(objs, out_path, color_mode="materials", colors=None, size=512,
     for engine in engines:
         try:
             _setup_engine(scene, engine, color_mode)
+            if engine == "CYCLES" and samples:
+                scene.cycles.samples = samples
+                scene.cycles.use_denoising = True
             if engine == "CYCLES" and color_mode == "parts":
                 saved_mats = _cycles_part_materials(objs, colors)
             cams = [_camera(scene, f"af_cam_{n}", True, loc, rot=rot, ortho_scale=s * 1.15)
