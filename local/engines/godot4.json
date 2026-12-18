@@ -1,0 +1,73 @@
+{
+ "label": "Godot 4",
+ "mesh_format": "glb",
+ "gltf": {
+  "export_yup": true,
+  "export_apply": true,
+  "export_tangents": true,
+  "export_texcoords": true,
+  "export_normals": true,
+  "export_image_format": "AUTO"
+ },
+ "naming": {
+  "static_mesh": "{asset}",
+  "skeletal_mesh": "SK_{asset}",
+  "texture": "{asset}_{set}_{map}",
+  "material": "{asset}_{material}",
+  "lod": "{mesh}_LOD{n}"
+ },
+ "collision": {
+  "style": "suffix",
+  "name": "{mesh}-convcolonly"
+ },
+ "sockets": {
+  "style": "empties",
+  "name": "socket_{name}"
+ },
+ "lods": {
+  "style": "none",
+  "note": "Godot generates mesh LODs on import"
+ },
+ "lightmap_uv": true,
+ "normal_map": "opengl",
+ "textures": {
+  "format": "png",
+  "max_size": 4096,
+  "maps": {
+   "BaseColor": {
+    "R": "base_r",
+    "G": "base_g",
+    "B": "base_b"
+   },
+   "Normal": {
+    "R": "normal_x",
+    "G": "normal_y",
+    "B": "normal_z"
+   },
+   "ORM": {
+    "R": "ao",
+    "G": "roughness",
+    "B": "metallic"
+   },
+   "Emissive": {
+    "R": "emit_r",
+    "G": "emit_g",
+    "B": "emit_b",
+    "optional": true
+   }
+  }
+ },
+ "layout": {
+  "meshes": "",
+  "textures": "textures",
+  "materials": "",
+  "extras": "data"
+ },
+ "import_notes": [
+  "Copy the folder into res://. The .glb already carries its materials and textures (glTF metallic-roughness with ORM packing, OpenGL normals).",
+  "Collision: nodes ending in -convcolonly become convex collision shapes automatically.",
+  "Import dock: Meshes -> Generate LODs on (Godot makes the LODs); Light Baking: Static Lightmaps uses the authored UV2.",
+  "Sockets are Node3D children named socket_<name>; group pivots are the nodes' origins."
+ ],
+ "engine": "godot4"
+}

@@ -67,20 +67,22 @@ ASSEMBLY_READ_LINES = 150     # an assembly session must not flood its 32k conte
 
 
 class Session:
-    def __init__(self, af, job, bp, cfg, kind, parts, note=""):
+    def __init__(self, af, job, bp, cfg, kind, parts, note="", tier="prototype"):
         self.af, self.job, self.bp, self.cfg = af, job, bp, cfg
         self.kind = kind                       # "part" or "assembly"
-        self.parts = parts                     # part ids this session may edit
+        self.tier = tier                       # "prototype" or "final"
+        self.parts = parts                     # region ids this session may edit (`<part>@final` in final)
         self.note = note
         self.api = cfg["llm"].get("api", "openai")
         self.role = cfg["llm"]["roles"]["worker"]
         self.build = os.path.join(job, "build.py")
-        self.by_id = {p["id"]: p for p in bp["parts"]}
+        self.by_id = {BP.region_id(p["id"], tier): p for p in bp["parts"]}
         self.contracts = {pid: _docstring(BP.get_region(af.read(self.build), pid), pid) for pid in parts}
         self.result = None
         self.steps = 0
         self.tokens_in = self.tokens_out = 0
-        self.log_dir = os.path.join(job, "parts", parts[0]) if kind == "part" else os.path.join(job, "assembly")
+        self.log_dir = os.path.join(job, "parts", parts[0]) if kind == "part" else \
+            (os.path.join(job, "final", "assembly") if tier == "final" else os.path.join(job, "assembly"))
         os.makedirs(self.log_dir, exist_ok=True)
 
     # ------------------------------------------------------------- tools
@@ -196,7 +198,7 @@ class Session:
 
     def t_run_checks(self, part=None):
         if part is None and self.kind == "assembly":
-            res = self.af.blender("parts", self.job, out=os.path.join(self.log_dir, "checks.json"))
+            res = self.af.blender("parts", self.job, out=os.path.join(self.log_dir, "checks.json"), tier=self.tier)
             if res.get("crash"):
                 return "runner crashed:\n" + res["crash"][-1500:]
             lines = [_part_line(r) for r in res["parts"]]
@@ -212,10 +214,11 @@ class Session:
 
     def t_render(self, part=None):
         rdir = os.path.join(self.log_dir, "renders")
-        stem = f"{part or 'asset'}-{self.steps}"
+        stem = f"{BP.base_id(part) if part else 'asset'}-{self.steps}"
         args = [part] if part else []
         res = self.af.blender("render", self.job, parts=args, out=os.path.join(rdir, stem + ".json"),
-                              extra=["--stem", stem], timeout=self.af.CFG["blender"].get("render_timeout_s", 600))
+                              extra=["--stem", stem], timeout=self.af.CFG["blender"].get("render_timeout_s", 600),
+                              tier=self.tier)
         if res.get("crash"):
             return "render failed:\n" + res["crash"][-1200:], None
         img = os.path.join(rdir, f"{stem}_parts.png")
@@ -234,10 +237,10 @@ class Session:
                 + (f"```python\n{code.strip()}\n```" if code else "(no code: owner auto, built from its shape)"))
 
     def t_assemble(self):
-        rdir = os.path.join(self.job, "assembly")
+        rdir = self.af.tier_dir(self.job, self.tier, "assembly")
         res = self.af.blender("render", self.job, out=os.path.join(rdir, "assemble.json"),
-                              extra=["--save", os.path.join(self.job, "assembled.blend")],
-                              timeout=self.af.CFG["blender"].get("render_timeout_s", 600))
+                              extra=["--save", self.af.tier_dir(self.job, self.tier, "assembled.blend")],
+                              timeout=self.af.CFG["blender"].get("render_timeout_s", 600), tier=self.tier)
         if res.get("crash"):
             return "assemble failed:\n" + res["crash"][-1500:], None
         bad = [r for r in res.get("parts", []) if r["status"] != "pass"]
@@ -278,6 +281,8 @@ class Session:
             return f"unknown tool {name!r}; available: {', '.join(allowed)}", None
         if "_unparsed" in args:
             return f"could not parse the arguments as JSON: {args['_unparsed'][:300]}", None
+        if self.tier == "final" and isinstance(args.get("part"), str):
+            args["part"] = BP.region_id(BP.base_id(args["part"]), "final")   # "turret" -> "turret@final"
         try:
             out = getattr(self, "t_" + name)(**args)
         except TypeError as exc:
@@ -472,6 +477,12 @@ def _part_line(rec, detail=False):
         if not c["ok"]:
             out.append(f"  {c['name']}: {c['detail']}")
     return "\n".join(out)
+
+
+def final_prompt(af):
+    """Extra system text for final-tier sessions (local/worker_final.md)."""
+    path = os.path.join(af.ROOT, "local", "worker_final.md")
+    return af.read(path) if os.path.exists(path) else ""
 
 
 def system_prompt(af, name):

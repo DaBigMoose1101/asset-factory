@@ -1,0 +1,262 @@
+{
+ "asset": "sentry",
+ "category": "prop",
+ "style": "clean stylized sci-fi sentry turret",
+ "desc": "Floor-mounted sentry: round base plate, pedestal, box head that yaws, barrel that pitches, glowing sensor lens.",
+ "units": "m",
+ "forward": "-Y",
+ "ground": true,
+ "budget": {
+  "tris_lod0": 3000,
+  "tris_final": 12000
+ },
+ "target": {
+  "engine": "ue5",
+  "tier": "mid",
+  "texel_px_per_m": 256,
+  "max_texture": 2048
+ },
+ "rig": "rigid",
+ "look": {
+  "preset": "clean_stylized",
+  "ao_strength": 0.5,
+  "edge_highlight": 0.15
+ },
+ "texture_sets": [
+  {
+   "name": "main",
+   "materials": [
+    "base_metal",
+    "paint_teal",
+    "gun_dark",
+    "lens_glow"
+   ],
+   "resolution": 1024
+  }
+ ],
+ "materials": {
+  "base_metal": {
+   "color": [
+    0.35,
+    0.36,
+    0.38
+   ],
+   "metallic": 0.8,
+   "roughness": 0.45
+  },
+  "paint_teal": {
+   "color": [
+    0.05,
+    0.35,
+    0.38
+   ],
+   "metallic": 0.0,
+   "roughness": 0.55
+  },
+  "gun_dark": {
+   "color": [
+    0.06,
+    0.06,
+    0.07
+   ],
+   "metallic": 0.7,
+   "roughness": 0.35
+  },
+  "lens_glow": {
+   "color": [
+    0.9,
+    0.2,
+    0.1
+   ],
+   "metallic": 0.0,
+   "roughness": 0.15,
+   "emission": [
+    1.0,
+    0.25,
+    0.1
+   ],
+   "emission_strength": 4.0
+  },
+  "hitbox": {
+   "color": [
+    1,
+    0,
+    1
+   ],
+   "metallic": 0,
+   "roughness": 1
+  }
+ },
+ "groups": {
+  "base": {
+   "pivot": [
+    0,
+    0,
+    0
+   ]
+  },
+  "head": {
+   "pivot": [
+    0,
+    0,
+    0.75
+   ],
+   "parent": "base"
+  },
+  "gun": {
+   "pivot": [
+    0,
+    -0.5,
+    1.05
+   ],
+   "parent": "head"
+  }
+ },
+ "sockets": [
+  {
+   "name": "muzzle",
+   "group": "gun",
+   "location": [
+    0,
+    -1.35,
+    1.05
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "base_plate",
+   "group": "base",
+   "material": "base_metal",
+   "size": [
+    1.2,
+    1.2,
+    0.15
+   ],
+   "location": [
+    0,
+    0,
+    0.075
+   ],
+   "desc": "Round floor plate with a chamfered rim.",
+   "max_tris": 200,
+   "final": {
+    "max_tris": 1200,
+    "features": [
+     "revolved plate with a chamfered rim and a raised centre boss"
+    ]
+   }
+  },
+  {
+   "id": "pedestal",
+   "group": "base",
+   "material": "base_metal",
+   "size": [
+    0.4,
+    0.4,
+    0.6
+   ],
+   "location": [
+    0,
+    0,
+    0.45
+   ],
+   "attach_to": "base_plate",
+   "desc": "Vertical cylinder column.",
+   "max_tris": 200,
+   "final": {
+    "max_tris": 1200,
+    "features": [
+     "32-sided column with a collar ring at the top"
+    ]
+   }
+  },
+  {
+   "id": "head_body",
+   "group": "head",
+   "material": "paint_teal",
+   "size": [
+    0.8,
+    1.0,
+    0.5
+   ],
+   "location": [
+    0,
+    0,
+    1.0
+   ],
+   "attach_to": "pedestal",
+   "desc": "Rounded box head.",
+   "max_tris": 300,
+   "final": {
+    "max_tris": 3000,
+    "features": [
+     "bevelled box, 3 bevel segments"
+    ]
+   }
+  },
+  {
+   "id": "barrel",
+   "group": "gun",
+   "material": "gun_dark",
+   "size": [
+    0.12,
+    0.9,
+    0.12
+   ],
+   "location": [
+    0,
+    -0.9,
+    1.05
+   ],
+   "attach_to": "head_body",
+   "desc": "Gun barrel along Y.",
+   "max_tris": 200,
+   "final": {
+    "max_tris": 1500,
+    "features": [
+     "32-sided tube with a muzzle ring"
+    ]
+   }
+  },
+  {
+   "id": "sensor_lens",
+   "group": "head",
+   "material": "lens_glow",
+   "size": [
+    0.2,
+    0.1,
+    0.2
+   ],
+   "location": [
+    0.25,
+    -0.52,
+    1.1
+   ],
+   "attach_to": "head_body",
+   "desc": "Round sensor lens on the head front.",
+   "max_tris": 200,
+   "final": {
+    "max_tris": 900
+   }
+  },
+  {
+   "id": "core",
+   "role": "component",
+   "owner": "auto",
+   "shape": "box",
+   "group": "head",
+   "material": "hitbox",
+   "size": [
+    0.3,
+    0.4,
+    0.2
+   ],
+   "location": [
+    0,
+    0,
+    1.0
+   ]
+  }
+ ]
+}

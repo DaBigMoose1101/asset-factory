@@ -18,7 +18,7 @@
   header { display: flex; align-items: baseline; gap: 16px; padding: 18px 24px 8px; }
   h1 { font-size: 18px; margin: 0; letter-spacing: .02em; }
   .sub { color: var(--muted); font-size: 12px; }
-  .board { display: grid; grid-template-columns: repeat(6, minmax(180px, 1fr)); gap: 10px; padding: 8px 24px; }
+  .board { display: grid; grid-template-columns: repeat(7, minmax(160px, 1fr)); gap: 10px; padding: 8px 24px; }
   .col h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
             margin: 6px 2px 8px; font-weight: 600; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px;
@@ -73,9 +73,11 @@
 <script>
 const STAGES = [
   ["Plan (Opus)", ["plan", "blockout", "scaffold", "stubs"]],
-  ["Qwen: parts", ["build"]],
-  ["Qwen: assembly", ["assembly"]],
-  ["Verify (Claude)", ["checked", "prepped"]],
+  ["Prototype (Qwen)", ["build", "assembly", "checked", "prepped", "rework"]],
+  ["Your review", ["review"]],
+  ["Final model (Qwen)", ["final", "final-build", "final-assembly", "final-checked", "final-rework"]],
+  ["Game-ready (scripts)", ["uv", "bake", "texture", "finalize", "export",
+                            "uv-issues", "bake-issues", "texture-issues", "finalize-issues", "export-issues"]],
   ["Your inbox", ["inbox"]],
   ["Library", ["done"]],
 ];
@@ -88,12 +90,12 @@ function chips(parts) {
 }
 
 function card(j) {
-  const img = j.sheet ? j.sheet : (j.blockout ? `jobs/${j.id}/${j.blockout}` : "");
+  const img = j.textured || j.final_sheet || j.sheet || (j.blockout ? `jobs/${j.id}/${j.blockout}` : "");
   const human = j.needs_human || Object.values(j.parts || {}).some(p => p.status === "escalated");
   const rv = j.verify ? ` · Claude: ${esc(j.verify)}` : "";
   return `<div class="card ${human ? "human" : ""}" onclick="openJob('${esc(j.id)}')">
     <div class="t">${esc(j.id)}</div>
-    <div class="m">${esc(j.category || "")}${j.tris ? " · " + j.tris + " tris" : ""}${rv}</div>
+    <div class="m">${esc(j.category || "")}${j.engine ? " · " + esc(j.engine) : ""}${j.tris_final || j.tris ? " · " + (j.tris_final || j.tris) + " tris" : ""}${j.stage && j.stage.endsWith("-issues") ? " · <b>" + esc(j.stage) + "</b>" : ""}${rv}</div>
     <div class="chips">${chips(j.parts)}</div>
     ${img ? `<img src="${esc(img)}?t=${Date.now() / 10000 | 0}" alt="">` : ""}
   </div>`;
@@ -112,14 +114,15 @@ function openJob(id) {
   const base = `jobs/${id}/`;
   const rows = Object.entries(j.parts || {}).map(([pid, p]) =>
     `<tr><td>${esc(pid)}</td><td>${esc(p.status)}</td><td>${esc(p.owner)}</td><td>${p.attempts ?? 0}</td></tr>`).join("");
-  const img = j.sheet || (j.blockout ? base + j.blockout : "");
+  const img = j.textured || j.final_sheet || j.sheet || (j.blockout ? base + j.blockout : "");
   document.getElementById("dlgbody").innerHTML = `
     <div>${img ? `<img src="${esc(img)}?t=${Date.now()}" alt="">` : "<p>No render yet.</p>"}</div>
     <div>
       <p>Stage <strong>${esc(j.stage)}</strong>${j.inbox ? ` · <a href="${esc(j.inbox)}/">inbox folder</a>` : ""}${j.library ? ` · in <a href="${esc(j.library)}/">${esc(j.library)}</a>` : ""}</p>
       <table>${rows}</table>
       <ul>
-        ${["brief.md", "spec.md", "blueprint.json", "build.py", "report.md", "verify.md", "parts/", "assembly/", "export/"]
+        ${["brief.md", "spec.md", "blueprint.json", "build.py", "report.md", "verify.md", "review/", "parts/", "assembly/",
+           "prototype/", "final/", "final/uv/", "final/bake/", "final/textures/", "final/export/"]
           .map(f => `<li><a href="${base + f}" target="_blank">${f}</a></li>`).join("")}
       </ul>
     </div>`;

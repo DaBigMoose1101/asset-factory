@@ -35,7 +35,8 @@
    "--"
   ],
   "timeout_s": 180,
-  "render_timeout_s": 600
+  "render_timeout_s": 600,
+  "stage_timeout_s": 3600
  },
  "checks": {
   "size_tol_rel": 0.05,
@@ -71,5 +72,43 @@
   }
  },
  "approval": "human",
- "library": "library"
+ "library": "library",
+ "checks_final": {
+  "min_edge_m": 0.0005,
+  "sliver_width_m": 0.0003,
+  "max_bad_fraction": 0.01
+ },
+ "uv": {
+  "pad_px": 8,
+  "project_angle_deg": 60,
+  "relax": "MINIMUM_STRETCH",
+  "iterations": 10,
+  "max_overlap_pct": 0.5,
+  "min_utilisation_pct": 45,
+  "max_density_spread": 0.35,
+  "min_density_ratio": 0.8,
+  "max_stretch_p95": 2.5,
+  "lightmap_res": 256,
+  "lightmap_pad_px": 4
+ },
+ "bake": {
+  "device": "GPU",
+  "samples": 128,
+  "normal_samples": 8,
+  "bevel_m": 0.012,
+  "bevel_segments": 3,
+  "dilate_px": 16
+ },
+ "texture": {
+  "dilate_px": 16,
+  "sheet_size": 512,
+  "sheet_samples": 32
+ },
+ "finalize": {
+  "lod_iou": [
+   0.97,
+   0.93,
+   0.9
+  ]
+ }
 }

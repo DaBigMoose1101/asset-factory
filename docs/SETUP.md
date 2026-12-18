@@ -30,8 +30,8 @@ Either run one factory at a time (stop one server before starting the other), or
 software factory's `local/config.json` at this llama-server too; it speaks the OpenAI API.
 
 ## 3. Install into a project
-Copy `.claude/` and `asset-factory/` into the repo root (merge `.claude/` if you already have
-one). Then:
+Copy `asset-factory/` (it carries its own `.claude/` with the `/asset` skill and agents) into the
+repo, and run Claude Code from inside `asset-factory/` so the skill is found. Then:
 
 ```bash
 python3 asset-factory/bin/af.py api-index    # version-matched API index for the linter
@@ -40,10 +40,19 @@ python3 asset-factory/bin/af.py doctor       # model server + Blender + index
 cd asset-factory && python3 -m http.server 8765   # dashboard at http://localhost:8765/dashboard.html
 ```
 
+## 3b. GPU baking
+`af.py bake` uses Cycles. With `"bake": {"device": "GPU"}` in `local/config.json` it picks OptiX, then
+CUDA (or HIP/oneAPI/Metal), and falls back to the CPU if there is no GPU. The device it used is printed
+with the result. It needs no extra setup on an NVIDIA card with a working driver. The bake shares the
+card with the Qwen server, but bakes run after Qwen's sessions finish.
+
 ## 4. Self-test (no model needed)
 `bash asset-factory/tests/selftest.sh` runs the whole pipeline on the example tank with a scripted
 stand-in for Qwen (some replies deliberately broken). If it ends with `SELFTEST OK`, Blender and
 the factory are wired correctly; then start the real model and run `af.py doctor`.
+`bash asset-factory/tests/gametest.sh` tests the game-ready path on a small fixture: the review loop,
+the final tier, UVs, bakes (on the CPU at 256 px), textures, LODs, the rig, and export to all five
+engine profiles. It takes about two minutes and ends with `GAMETEST OK`.
 (With bpy as a module: `BLENDER_PY=/path/to/venv/bin/python bash asset-factory/tests/selftest.sh`.)
 
 ## 5. First run

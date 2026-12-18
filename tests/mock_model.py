@@ -88,7 +88,27 @@ def call(name, **args):
     return {"calls": [(name, args)]}
 
 
+BARREL_FINAL = '''def build_barrel_final(bp: PartSpec) -> Object:
+    """final barrel
+
+    Input:  bp size
+    Output: one closed mesh Object
+    Build:  see code
+    """
+    sx, sy, sz = bp["size"]
+    tube = K.tube("tube", sx / 2 * 0.75, sx / 2 * 0.45, sy, 32, "Y")
+    ring = K.tube("ring", sx / 2, sx / 2 * 0.45, sy * 0.08, 32, "Y")
+    K.move(ring, 0, -sy / 2 + sy * 0.04, 0)
+    return K.join("barrel", [tube, ring])'''
+
 SESSIONS = {
+    # final tier (tests/gametest.sh, sentry fixture): the prototype region is read-only, part names
+    # without @final are mapped to the final region
+    "barrel@final": [call("edit_file", path="build.py", old_string='return K.cylinder("barrel", sx / 2, sy, 10, "Y")',
+                          new_string='return K.cylinder("barrel", sx / 2, sy, 32, "Y")'),
+                     call("replace_function", code=BARREL_FINAL), call("run_checks", part="barrel"),
+                     call("finish", summary="32-sided barrel with a muzzle ring")],
+    "__assembly_final__": [call("assemble"), call("finish", summary="final meshes match the prototype silhouette")],
     "hull_lower": [call("replace_function", code=HULL_LOWER_BAD), call("replace_function", code=HULL_LOWER),
                    call("run_checks"), call("finish", summary="sloped hull tub")],
     "hull_upper": [call("replace_function", code=HULL_UPPER_BAD), call("run_checks"),
@@ -134,8 +154,8 @@ class H(BaseHTTPRequestHandler):
         req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         msgs = req["messages"]
         first = msgs[1]["content"] if isinstance(msgs[1]["content"], str) else ""
-        m = re.search(r"Your part: `(\w+)`", first)
-        key = m.group(1) if m else "__assembly__"
+        m = re.search(r"Your part: `([\w@]+)`", first)
+        key = m.group(1) if m else ("__assembly_final__" if "FINAL TIER" in first else "__assembly__")
         turn = sum(1 for x in msgs if x["role"] == "assistant")
         script = SESSIONS[key]
         step = script[min(turn, len(script) - 1)]

@@ -25,12 +25,14 @@ import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(1, os.path.join(os.path.dirname(HERE), "bin"))   # blueprint.py (standard library only)
 
 import bpy  # noqa: E402  (bpy first: bmesh needs it when bpy is a module)
 import bmesh  # noqa: E402
 from mathutils import Euler, Matrix, Vector  # noqa: E402
 
 import afkit as K  # noqa: E402
+import blueprint as BP  # noqa: E402
 import checks  # noqa: E402
 
 AUTO_SHAPES = {"box", "cylinder", "cone", "sphere", "tube"}
@@ -43,13 +45,16 @@ def fn_name(pid):
 def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["parts", "blockout", "render", "prep", "dump-api"])
+    ap.add_argument("mode", choices=["parts", "blockout", "render", "prep", "dump-api",
+                                     "uv", "bake", "texture", "finalize", "export"])
     ap.add_argument("--job")
     ap.add_argument("--part", action="append", default=[])
     ap.add_argument("--out", required=True)
     ap.add_argument("--config")
     ap.add_argument("--save", help="render mode: also save the assembled scene as this .blend")
     ap.add_argument("--stem", default="sheet", help="render mode: output image name stem")
+    ap.add_argument("--tier", choices=["prototype", "final"], default="prototype",
+                    help="final: build each part with build_<id>_final and its final budget")
     return ap.parse_args(argv)
 
 
@@ -104,9 +109,10 @@ def auto_shape(part, name):
     raise ValueError(f"unknown shape {shape!r}")
 
 
-def build_part(mod, part, mats, defaults, build_path):
+def build_part(mod, part, mats, defaults, build_path, tier="prototype"):
     """Build one part in its own frame. Returns (object or None, record)."""
     pid = part["id"]
+    fname = fn_name(BP.region_id(pid, tier))
     rec = {"id": pid, "status": "pass", "error": "", "checks": [], "stats": {}}
     coll = bpy.data.collections.new(f"P_{pid}")
     bpy.context.scene.collection.children.link(coll)
@@ -117,9 +123,9 @@ def build_part(mod, part, mats, defaults, build_path):
         if part.get("owner") == "auto":
             result = auto_shape(part, f"P_{pid}")
         else:
-            fn = getattr(mod, fn_name(pid), None) if mod else None
+            fn = getattr(mod, fname, None) if mod else None
             if fn is None:
-                raise NameError(f"{fn_name(pid)} is not defined in build.py")
+                raise NameError(f"{fname} is not defined in build.py")
             result = fn(dict(part))
     except NotImplementedError:
         rec.update(status="missing", error="stub not implemented")
@@ -135,7 +141,7 @@ def build_part(mod, part, mats, defaults, build_path):
     objs = result if isinstance(result, (list, tuple)) else [result]
     bad = [o for o in objs if not isinstance(o, bpy.types.Object) or o.type != "MESH"]
     if not objs or bad:
-        rec.update(status="error", error=f"{fn_name(pid)} must return a mesh object (or a list of them), "
+        rec.update(status="error", error=f"{fname} must return a mesh object (or a list of them), "
                                          f"got {type(result).__name__}")
         _cleanup(before)
         return None, rec
@@ -208,8 +214,20 @@ def place(ob, part):
     return placed
 
 
-def build_all(job, bp, cfg, only=None, blockout=False):
-    defaults = cfg.get("checks", {})
+def final_part(bp, part):
+    """The part as the final tier builds it: final budget/features; auto shapes get more segments."""
+    view = BP.final_view(bp, part)
+    if part.get("owner") == "auto" and part.get("role", "visual") == "visual" and "segments" not in (part.get("final") or {}):
+        view["segments"] = min(64, max(16, part.get("segments", 24) * 2))
+    if part.get("role") == "component":
+        view = dict(part)                 # hitboxes stay boxes
+    return view
+
+
+def build_all(job, bp, cfg, only=None, blockout=False, tier="prototype"):
+    defaults = dict(cfg.get("checks", {}))
+    if tier == "final":
+        defaults.update(cfg.get("checks_final", {}))
     mats = make_materials(bp)
     build_path = os.path.join(job, "build.py")
     mod = None
@@ -223,6 +241,8 @@ def build_all(job, bp, cfg, only=None, blockout=False):
     for part in bp["parts"]:
         if only and part["id"] not in only:
             continue
+        if tier == "final":
+            part = final_part(bp, part)
         if blockout:
             p = dict(part, owner="auto")
             if p.get("shape") not in AUTO_SHAPES:
@@ -234,12 +254,42 @@ def build_all(job, bp, cfg, only=None, blockout=False):
             ob, rec = None, {"id": part["id"], "status": "error", "checks": [], "stats": {},
                              "error": "build.py failed to import:\n" + load_error}
         else:
-            ob, rec = build_part(mod, part, mats, defaults, build_path)
+            ob, rec = build_part(mod, part, mats, defaults, build_path, tier)
         records.append(rec)
         if ob is not None:
             placed += place(ob, part)
     bpy.context.view_layer.update()
     return records, placed
+
+
+GAME_STAGES = ("uv", "bake", "texture", "finalize", "export")
+
+
+def game_stage(a, bp, cfg):
+    """The deterministic stages after the final model. Each saves final/stage_<mode>.blend."""
+    import gamemesh as GM
+    profile = GM.load_profile(bp)
+    final = os.path.join(a.job, "final")
+    res = {"engine": profile["engine"]}
+    if a.mode == "uv":
+        records, placed = build_all(a.job, bp, cfg, tier="final")
+        bad = [r["id"] for r in records if r["status"] != "pass"]
+        if bad:
+            raise RuntimeError(f"final parts not passing: {', '.join(bad)} (af.py check --tier final)")
+        meshes, comps = GM.build_groups(placed, bp, cfg)
+        import uv
+        res["uv"] = uv.run(meshes, bp, cfg, os.path.join(final, "uv"), profile)
+        res["checks"] = res["uv"].pop("checks")
+        GM.write_json(os.path.join(final, "uv", "uv.json"), dict(res["uv"], checks=res["checks"]))
+    else:
+        prev = GAME_STAGES[GAME_STAGES.index(a.mode) - 1]
+        GM.open_stage(a.job, prev)
+        mod = __import__({"bake": "bake", "texture": "texture", "finalize": "finalize",
+                          "export": "export"}[a.mode])
+        res.update(mod.run(bp, cfg, a.job, profile))
+    if a.mode != "export":
+        res["blend"] = os.path.relpath(GM.save_stage(a.job, a.mode), a.job)
+    return res
 
 
 def main():
@@ -258,12 +308,17 @@ def main():
             return
         with open(os.path.join(a.job, "blueprint.json")) as fh:
             bp = json.load(fh)
+        if a.mode in GAME_STAGES:
+            out.update(game_stage(a, bp, cfg))
+            return
         only = set(a.part) or None
-        records, placed = build_all(a.job, bp, cfg, only, blockout=a.mode == "blockout")
+        tier = getattr(a, "tier", "prototype")
+        records, placed = build_all(a.job, bp, cfg, only, blockout=a.mode == "blockout", tier=tier)
+        out["tier"] = tier
         out["parts"] = records
         complete = only is None and all(r["status"] == "pass" for r in records)
         if a.mode == "blockout" or (only is None and placed):
-            found, extra = checks.assembly_checks(placed, bp, cfg.get("checks", {}))
+            found, extra = checks.assembly_checks(placed, bp, dict(cfg.get("checks", {}), tier=tier))
             out["assembly"] = found
             out["assembly_stats"] = extra
         if a.mode in ("blockout", "render") and placed:

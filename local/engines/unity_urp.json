@@ -1,0 +1,87 @@
+{
+ "label": "Unity (URP)",
+ "mesh_format": "fbx",
+ "fbx": {
+  "apply_unit_scale": true,
+  "apply_scale_options": "FBX_SCALE_ALL",
+  "mesh_smooth_type": "FACE",
+  "add_leaf_bones": false,
+  "axis_forward": "-Z",
+  "axis_up": "Y",
+  "use_mesh_modifiers": true,
+  "use_tspace": true,
+  "bake_space_transform": true
+ },
+ "naming": {
+  "static_mesh": "SM_{asset}",
+  "skeletal_mesh": "SK_{asset}",
+  "texture": "T_{asset}_{set}_{map}",
+  "material": "M_{asset}_{material}",
+  "lod": "{mesh}_LOD{n}"
+ },
+ "collision": {
+  "style": "separate",
+  "name": "{mesh}_collider"
+ },
+ "sockets": {
+  "style": "empties",
+  "name": "socket_{name}"
+ },
+ "lods": {
+  "style": "in_file",
+  "ratios": [
+   1.0,
+   0.5,
+   0.25
+  ]
+ },
+ "lightmap_uv": true,
+ "normal_map": "opengl",
+ "textures": {
+  "format": "png",
+  "max_size": 4096,
+  "maps": {
+   "BaseColor": {
+    "R": "base_r",
+    "G": "base_g",
+    "B": "base_b"
+   },
+   "Normal": {
+    "R": "normal_x",
+    "G": "normal_y",
+    "B": "normal_z"
+   },
+   "MetallicSmoothness": {
+    "R": "metallic",
+    "G": "zero",
+    "B": "zero",
+    "A": "smoothness"
+   },
+   "Occlusion": {
+    "R": "ao",
+    "G": "ao",
+    "B": "ao"
+   },
+   "Emissive": {
+    "R": "emit_r",
+    "G": "emit_g",
+    "B": "emit_b",
+    "optional": true
+   }
+  }
+ },
+ "layout": {
+  "meshes": "Models",
+  "textures": "Textures",
+  "materials": "Materials",
+  "extras": "Data"
+ },
+ "import_notes": [
+  "Drop the folder into Assets/. Model import: Scale Factor 1, Convert Units on, Import Normals: Import, Tangents: Calculate Mikktspace, Generate Lightmap UVs OFF (UV2 is authored).",
+  "LODs: the _LOD0/_LOD1/_LOD2 meshes in one FBX make Unity build an LOD Group automatically.",
+  "Collision: each *_collider mesh -> add a convex Mesh Collider using it and disable its Mesh Renderer.",
+  "URP/Lit: Base Map = T_*_BaseColor; Metallic Map = T_*_MetallicSmoothness (Smoothness Source: Metallic Alpha, sRGB off); Normal Map = T_*_Normal (Texture Type: Normal map); Occlusion = T_*_Occlusion (sRGB off); Emission = T_*_Emissive.",
+  "Sockets are child transforms named socket_<name>."
+ ],
+ "engine": "unity_urp"
+}

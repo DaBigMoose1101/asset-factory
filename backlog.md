@@ -1,6 +1,8 @@
 # Asset backlog
 
-`/asset next` runs the first unchecked line. Format: `- [ ] <slug> | <category> | <brief> [| image: path]`
+`/asset next` runs the first unchecked line. Format:
+`- [ ] <slug> | <category> | <brief> [| image: path] [| engine: ue5|unity_urp|unity_hdrp|godot4|gltf]`
+Without `engine:`, `/asset next` asks which engine to target.
 
 - [x] lt_scout | ground_vehicle | Light scout tank, faction 1: low angular hull, small flat turret, long thin gun | image:
 - [x] mbt_heavy | ground_vehicle | Main battle tank, faction 1: heavy sloped glacis, large turret with bustle ammo rack, 120 mm-class gun |
